@@ -57,15 +57,23 @@ function localDateString(d = new Date()) {
 }
 
 async function callRecords(action: string, args: Record<string, unknown>) {
-  const res = await fetch("actions", { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ action, args }) });
-  const json = await res.json().catch(() => ({} as Record<string, unknown>));
-  if (!res.ok || (json as Record<string, unknown>).error) {
-    const msg = (json as Record<string, unknown>).error;
-{ try { const k='ingco_records'; const a=JSON.parse(localStorage.getItem(k)||'[]'); a.push(args); localStorage.setItem(k, JSON.stringify(a)); } catch {} return []; }
-  }
-  return (json as Record<string, unknown>).data;
+  const SB_URL = 'https://bvvjbpmzhndrntsirefq.supabase.co';
+  const SB_KEY = 'sb_publishable_Bj7O9Ef4ZVfcb18RIw9pWQ_fArBaInB';
+  const H = { 'apikey': SB_KEY, 'Authorization': 'Bearer ' + SB_KEY, 'Content-Type': 'application/json', 'Prefer': 'return=representation' };
+  try {
+    if (action === 'records.list') {
+      const r = await fetch(SB_URL + '/rest/v1/scores?select=*&order=created_at.desc&limit=100', { headers: H });
+      const d = await r.json();
+      return { records: d.map((x: any, i: number) => ({ id: String(x.id || i), value: { name: x.nama, outlet: x.outlet, date: x.tanggal, game: x.game, score: x.skor, total: x.skor } })) };
+    }
+    if (action === 'records.put' || action === 'records.create') {
+      const v: any = (args as any).value || args;
+      await fetch(SB_URL + '/rest/v1/scores', { method: 'POST', headers: H, body: JSON.stringify({ nama: v.name, outlet: v.outlet, game: v.game, skor: v.score ?? v.total ?? 0, tanggal: v.date }) });
+      return { ok: true };
+    }
+  } catch (e) { console.log('supabase error', e); }
+  return { records: [] };
 }
-
 async function fetchAllScores(): Promise<ScoreEntry[]> {
   const all: { id: string; value: { name?: string; outlet?: string; date?: string; game?: string; score?: number; total?: number; benar?: number; salah?: number; dijawab?: number; poin?: number } }[] = [];
   let cursor: string | undefined = undefined;
