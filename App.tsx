@@ -909,9 +909,9 @@ export default function App() {
           setScoresError('Gagal memuat papan skor, cek internet lalu buka lagi.');
           if (cachedScoresRef.current.length > 0) setScoresOffline(true);
         }
-      }
-    })();
-    return () => { cancelled = true; };
+ }
+}})();
+return () => { cancelled = true; };
   }, []);
 
   const reloadScores = async () => {
