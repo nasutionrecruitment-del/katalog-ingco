@@ -883,15 +883,16 @@ export default function App() {
     let cancelled = false;
     (async () => {
       try {
-        const data = await callRecords("records.list", { collection: 'ingco_profile' }) as { records?: { id: string; value: { name?: string; outlet?: string } }[] };
-        if (cancelled) return;
-        const first = data?.records?.[0];
-        if (first?.value?.name) {
-          setPlayerName(String(first.value.name));
-          setPlayerOutlet(String(first.value.outlet ?? ''));
-          setProfileId(first.id);
+              try {
+        const saved = localStorage.getItem('ingco_profile');
+        if (saved) {
+          const v = JSON.parse(saved);
+          if (v?.name) {
+            setPlayerName(String(v.name));
+            setPlayerOutlet(String(v.outlet ?? ''));
+            setProfileId('local');
+          }
         }
-      } catch {
         if (!cancelled) setProfileError('Nama belum bisa dimuat. Coba muat ulang halaman.');
       } finally {
         if (!cancelled) setProfileLoading(false);
@@ -975,10 +976,10 @@ export default function App() {
     setLoginError(null);
     setLoginBusy(true);
     try {
-      const created = await callRecords("records.create", { collection: 'ingco_profile', value: { name, outlet }, idempotency_key: `profile-${name.toLowerCase()}-${outlet.toLowerCase()}-${Date.now()}` }) as { id: string; value: { name?: string; outlet?: string } };
+           localStorage.setItem('ingco_profile', JSON.stringify({ name, outlet })); 
       setPlayerName(name);
       setPlayerOutlet(outlet);
-      setProfileId(created?.id ?? null);
+      setProfileId('local');
       setLoginName('');
       setLoginOutlet('');
     } catch (e) {
@@ -988,10 +989,12 @@ export default function App() {
     }
   };
 
-  const changeName = async () => {
-    if (profileId) {
-      try { await callRecords("records.delete", { collection: 'ingco_profile', id: profileId }); } catch { /* nama lama tetap dihapus dari tampilan agar pengguna bisa masuk lagi */ }
-    }
+  
+      const changeName = async () => {
+    localStorage.removeItem('ingco_profile');
+    setPlayerName(null);
+    setPlayerOutlet(null);
+    ...
     setPlayerName(null);
     setPlayerOutlet(null);
     setProfileId(null);
