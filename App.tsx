@@ -64,7 +64,7 @@ async function callRecords(action: string, args: Record<string, unknown>) {
     if (action === 'records.list') {
       const r = await fetch(SB_URL + '/rest/v1/scores?select=*&order=created_at.desc&limit=100', { headers: H });
       const d = await r.json();
-      return { records: d.map((x: any, i: number) => ({ id: String(x.id || i), value: { name: x.nama, outlet: x.outlet, date: x.tanggal, game: x.game, score: x.skor, total: x.skor } })) };
+      return { records: d.map((x: any, i: number) => ({ id: String(x.id || i), value: { name: x.nama, outlet: x.outlet, date: x.tanggal, game: x.game, score: x.skor, total: x.game === 'Final Tes Marathon' ? (x.dijawab ?? x.skor) : 27 } })) };
     }
     if (action === 'records.put' || action === 'records.create') {
       const v: any = (args as any).value || args;
@@ -1390,6 +1390,8 @@ return () => { cancelled = true; };
                 {quiz.index >= quiz.questions.length ? (
                   <div className="text-center">
                     <p className="mt-3 text-3xl font-black">Skor: {quiz.score} / 27</p>
+<p className={`mt-3 inline-block rounded-full px-5 py-2 text-xl font-black ${quiz.score >= 25 ? 'bg-[#1FA84F] text-white' : 'bg-[#D33A2C] text-white'}`}>{quiz.score >= 25 ? 'LULUS ✅' : 'BELUM LULUS ❌'}</p>
+<p className="mt-2 text-sm font-bold text-white/70">Minimal 25 benar dari 27 soal untuk LULUS</p>
                     {scoreSaveError && <p className="mt-2 text-sm font-bold text-[#FFCC00] [overflow-wrap:anywhere]" role="status">Skor belum tersimpan: {scoreSaveError}</p>}
                     <button onClick={() => startQuiz(quiz.kind)} className="mt-5 h-12 w-full rounded-full bg-[#FFCC00] font-black">MAIN LAGI</button>
                     <button onClick={closeGame} className="mt-2 h-12 w-full rounded-full bg-white/15 font-black text-white">KELUAR</button>
@@ -1482,6 +1484,7 @@ return () => { cancelled = true; };
                       </>
                     ) : (
                       <p className="mt-1 text-xl font-black">Skor {topToday.score} / {topToday.total}</p>
+{topToday.game !== 'Final Tes Marathon' && <p className="mt-1 text-sm font-black">{topToday.score >= 25 ? 'LULUS ✅' : 'BELUM LULUS ❌'}</p>}
                     )}
                   </div>
                 ) : (
