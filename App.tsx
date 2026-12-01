@@ -910,7 +910,7 @@ export default function App() {
           if (cachedScoresRef.current.length > 0) setScoresOffline(true);
         }
  }
-} finally { } }();
+}} finally { } })();
 return () => { cancelled = true; };
   }, []);
 
