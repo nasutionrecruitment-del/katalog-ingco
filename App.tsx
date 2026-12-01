@@ -994,7 +994,6 @@ return () => { cancelled = true; };
     localStorage.removeItem('ingco_profile');
     setPlayerName(null);
     setPlayerOutlet(null);
-    ...
     setPlayerName(null);
     setPlayerOutlet(null);
     setProfileId(null);
