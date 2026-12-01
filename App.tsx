@@ -1483,9 +1483,11 @@ return () => { cancelled = true; };
                         <p className="mt-0.5 text-sm font-bold">Dijawab {topToday.dijawab ?? topToday.total}</p>
                       </>
                     ) : (
-                      <p className="mt-1 text-xl font-black">Skor {topToday.score} / {topToday.total}</p>
-{topToday.game !== 'Final Tes Marathon' && <p className="mt-1 text-sm font-black">{topToday.score >= 25 ? 'LULUS ✅' : 'BELUM LULUS ❌'}</p>}
-                    )}
+  <>
+    <p className="mt-1 text-xl font-black">Skor {topToday.score} / {topToday.total}</p>
+    {topToday.game !== 'Final Tes Marathon' && <p className="mt-1 text-sm font-black">{topToday.score >= 25 ? 'LULUS ✅' : 'BELUM LULUS ❌'}</p>}
+  </>
+)}
                   </div>
                 ) : (
                   <div className="mt-3 rounded-2xl bg-white/10 p-4 text-center"><p className="text-sm font-black text-white/80 [overflow-wrap:anywhere]">Belum ada yang teratas hari ini.</p></div>
