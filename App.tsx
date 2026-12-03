@@ -1,5 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Sparkles, X, Search, ChevronLeft, ChevronRight, Lock, Trophy } from 'lucide-react';
+import JuaraFinalTes from './src/JuaraFinalTes';
 // Tahap 1 photos: only the photos below fit the 19.9 MiB publish cap alongside all 27 Tahap 2 photos; the other Tahap 1 products fall back to the existing illustrations.
 import photoS1FBLI20021 from './29359e94930a980e-image_search_10_ingco_fbli20021_battery_20v_2ah.png';
 import photoS1HGVP01 from './816c8b62c890cdf0-image_search_2_ingco_hgv_p01_rubber_gloves.png';
