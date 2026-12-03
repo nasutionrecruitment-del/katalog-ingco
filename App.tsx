@@ -1178,6 +1178,7 @@ return () => { cancelled = true; };
               <span className="text-[clamp(0.95rem,3.4vw,1.25rem)] font-black leading-[1.1] tracking-tight [overflow-wrap:anywhere]">FINAL TES MARATHON</span>
               <span className="text-[clamp(0.72rem,2.5vw,0.9rem)] font-black leading-tight [overflow-wrap:anywhere]">7 Menit • Soal Jalan Terus</span>
             </button>
+            <JuaraFinalTes />
             <button type="button" onClick={() => { setScoreDate(localDateString()); setShowScores(true); }} className="mt-2 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[20px] bg-[#FFCC00] px-3 py-3 text-center text-black active:scale-[0.99]">
               <Trophy aria-hidden="true" className="h-5 w-5 shrink-0" />
               <span className="text-[clamp(0.85rem,3vw,1.1rem)] font-black leading-tight [overflow-wrap:anywhere]">PAPAN SKOR</span>
