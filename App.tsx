@@ -44,11 +44,11 @@ async function callRecords(action: string, args: Record<string, unknown>) {
     if (action === 'records.list') {
       const r = await fetch(SB_URL + '/rest/v1/scores?select=*&order=created_at.desc&limit=100', { headers: H });
       const d = await r.json();
-      return { records: d.map((x: any, i: number) => ({ id: String(x.id || i), value: { name: x.nama, outlet: x.outlet, date: x.tanggal, game: x.game, score: x.skor, total: x.game === 'Final Tes Marathon' ? (x.dijawab ?? x.skor) : 27 } })) };
+      return { records: d.map((x: any, i: number) => ({ id: String(x.id || i), value: { name: x.nama, outlet: x.outlet, date: x.tanggal, game: x.game, score: x.skor, total: x.game === 'Final Tes Marathon' ? (x.dijawab ?? x.skor) : 27, benar: x.benar, salah: x.salah, dijawab: x.dijawab, poin: x.poin } })) };
     }
     if (action === 'records.put' || action === 'records.create') {
       const v: any = (args as any).value || args;
-      await fetch(SB_URL + '/rest/v1/scores', { method: 'POST', headers: H, body: JSON.stringify({ nama: v.name, outlet: v.outlet, game: v.game, skor: v.score ?? v.total ?? 0, tanggal: v.date }) });
+      await fetch(SB_URL + '/rest/v1/scores', { method: 'POST', headers: H, body: JSON.stringify({ nama: v.name, outlet: v.outlet, game: v.game, skor: v.score ?? v.total ?? 0, tanggal: v.date, benar: v.benar ?? null, salah: v.salah ?? null, dijawab: v.dijawab ?? null, poin: v.poin ?? null }) });
       return { ok: true };
     }
   } catch (e) { console.log('supabase error', e); }
@@ -525,8 +525,8 @@ export default function App() {
             {scoresOffline && <p className="mt-2 rounded-xl bg-white/10 px-3 py-2 text-sm font-bold text-white">Skor di perangkat ini (offline)</p>}
             {scoresLoading ? <p className="mt-4 text-center text-sm font-bold text-white/70">Memuat skor…</p> : filteredScores.length === 0 ? (<p className="mt-4 rounded-2xl bg-white/10 p-4 text-center font-black">Belum ada skor di tanggal ini.</p>) : (
               <div className="mt-4 overflow-hidden rounded-2xl bg-white text-black">
-                <div className="grid grid-cols-[1.1fr_0.9fr_1fr_0.6fr_0.8fr] gap-1 bg-black px-2 py-2 text-[10px] font-black text-[#FFCC00]"><span>Nama</span><span>Outlet</span><span>Game</span><span className="text-right">Skor</span><span className="text-right">Tanggal</span></div>
-                {filteredScores.map((s) => (<div key={s.id} className="grid grid-cols-[1.1fr_0.9fr_1fr_0.6fr_0.8fr] items-center gap-1 border-t border-black/10 px-2 py-2.5 text-xs font-bold"><span>{s.name}</span><span>{s.outlet || '-'}</span><span>{s.game}</span><span className="text-right font-black">{s.game === 'Final Tes Marathon' && s.benar != null ? (<><span className="block">Benar {s.benar} • Salah {s.salah ?? 0} • Poin {s.poin ?? s.score}</span><span className="block text-[11px]">Dijawab {s.dijawab ?? s.total}</span></>) : `${s.score} / ${s.total}`}</span><span className="text-right">{s.date || '-'}</span></div>))}
+                <div className="grid grid-cols-[0.9fr_1fr_0.9fr_1fr_0.6fr_0.9fr] gap-1 bg-black px-2 py-2 text-[10px] font-black text-[#FFCC00]"><span>Tanggal</span><span>Nama</span><span>Outlet</span><span>Game</span><span className="text-right">Skor</span><span className="text-right">Keterangan</span></div>
+                {filteredScores.map((s) => { const isMarathon = s.game === 'Final Tes Marathon'; const lulus = isMarathon ? (s.benar ?? 0) > (s.salah ?? 0) : s.score >= 25; return (<div key={s.id} className="grid grid-cols-[0.9fr_1fr_0.9fr_1fr_0.6fr_0.9fr] items-center gap-1 border-t border-black/10 px-2 py-2.5 text-xs font-bold"><span>{s.date || '-'}</span><span>{s.name}</span><span>{s.outlet || '-'}</span><span>{s.game}</span><span className="text-right font-black">{isMarathon && s.benar != null ? `${s.poin ?? s.score} Poin` : `${s.score} / ${s.total}`}</span><span className={`text-right font-black ${lulus ? 'text-[#1FA84F]' : 'text-[#D33A2C]'}`}>{lulus ? 'LULUS ✅' : 'BELUM LULUS ❌'}</span></div>); })}
               </div>
             )}
             <div className="mt-4 rounded-2xl bg-white/10 p-4"><h3 className="font-black text-[#FFCC00]">Skor kamu • {playerOutlet} — {scoreDate}</h3>{myScores.length === 0 ? <p className="mt-2 text-sm font-bold text-white/80">Belum ada skor kamu di tanggal ini.</p> : (<ul className="mt-2 grid gap-1 text-sm font-bold">{myScores.map((s) => <li key={s.id}>{s.game === 'Final Tes Marathon' && s.benar != null ? `${s.game}: Benar ${s.benar} • Salah ${s.salah ?? 0} • Poin ${s.poin ?? s.score} • Dijawab ${s.dijawab ?? s.total}` : `${s.game}: ${s.score} / ${s.total}`}</li>)}</ul>)}</div>
