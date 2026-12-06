@@ -1482,11 +1482,19 @@ return () => { cancelled = true; };
                     {topToday.game === 'Final Tes Marathon' && topToday.benar != null ? (
                       <>
                         <p className="mt-1 text-xl font-black">Benar {topToday.benar} • Salah {topToday.salah ?? 0} • Poin {topToday.poin ?? topToday.score}</p>
-                        <p className="mt-0.5 text-sm font-bold">Dijawab {topToday.dijawab ?? topToday.total}</p>
-                      </>
-                                       ) : (
-                      <>
-                        <p className="mt-1 text-xl font-black">Skor {topToday.score} / {topToday.total}</p>
+                        ) : (
+  <div>
+    <p className="mt-1 text-xl font-black">
+      Skor {topToday.score} / {topToday.total}
+    </p>
+
+    {topToday.game !== 'Final Tes Marathon' && (
+      <p className="mt-1 text-sm font-black">
+        {topToday.score >= 25 ? 'LULUS ✅' : 'BELUM LULUS ❌'}
+      </p>
+    )}
+  </div>
+)
                         {topToday.game !== 'Final Tes Marathon' && <p className="mt-1 text-sm font-black">{topToday.score >= 25 ? 'LULUS ✅' : 'BELUM LULUS ❌'}</p>}
         
   </>
