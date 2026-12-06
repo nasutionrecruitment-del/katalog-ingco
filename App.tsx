@@ -1482,11 +1482,12 @@ export default function App() {
 <span
     className="text-right">Skor</span>
 <span
-    className="text-right">Tanggal</span>
-</div>
-                {filteredScores.map((s) => (<div key={s.id}
-    className="grid grid-cols-[1.1fr_0.9fr_1fr_0.6fr_0.8fr] items-center gap-1 border-t border-black/10 px-2 py-2.5 text-xs font-bold">
-<span>{s.name}</span>
+    ) : (
+  <>
+    <p className="mt-1 text-xl font-black">Skor {topToday.score} / {topToday.total}</p>
+    <p className="mt-1 text-sm font-black">{topToday.score >= 25 ? 'LULUS ✅' : 'BELUM LULUS ❌'}</p>
+  </>
+)}
 <span>{s.outlet || '-'}</span>
 <span>{s.game}</span>
 <span
