@@ -409,6 +409,20 @@ export default function App() {
   const filteredScores = useMemo(() => scores.filter((s) => s.date === scoreDate && (scoreFilter === 'Semua' || gameCopy[scoreFilter].title === s.game)).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)), [scores, scoreDate, scoreFilter]);
   const topToday = useMemo(() => filteredScores[0] ?? null, [filteredScores]);
   const myScores = useMemo(() => scores.filter((s) => s.date === scoreDate && playerName !== null && s.name === playerName).sort((a, b) => b.score - a.score), [scores, scoreDate, playerName]);
+  const juaraMingguIni = useMemo(() => {
+    const now = new Date();
+    const day = now.getDay();
+    const diffToMonday = (day + 6) % 7;
+    const monday = new Date(now.getFullYear(), now.getMonth(), now.getDate() - diffToMonday);
+    const sunday = new Date(monday.getFullYear(), monday.getMonth(), monday.getDate() + 6);
+    const fmt = (d: Date) => localDateString(d);
+    const start = fmt(monday);
+    const end = fmt(sunday);
+    const list = scores.filter((s) => s.game === 'Final Tes Marathon' && s.date >= start && s.date <= end);
+    const byName = new Map<string, ScoreEntry>();
+    list.forEach((s) => { const key = s.name + '|' + s.outlet; const prev = byName.get(key); const poin = s.poin ?? s.score; const prevPoin = prev ? (prev.poin ?? prev.score) : -9999; if (!prev || poin > prevPoin) byName.set(key, s); });
+    return Array.from(byName.values()).sort((a, b) => (b.poin ?? b.score) - (a.poin ?? a.score)).slice(0, 3);
+  }, [scores]);
   const isLoggedIn = playerName !== null && playerOutlet !== null;
 
   return (
@@ -440,7 +454,28 @@ export default function App() {
             {stages.map((s) => { const active = s.id === stageId; const locked = s.id !== 2; return (<button key={s.id} type="button" onClick={locked ? undefined : () => chooseStage(s.id)} disabled={locked} className={`flex min-h-[68px] flex-col items-center justify-center rounded-[13px] bg-[#FFCC00] px-2 py-2.5 text-black ${locked ? 'cursor-not-allowed opacity-60' : ''} ${active ? 'shadow-[0_0_0_3px_#FFFFFF]' : ''}`}><span className="flex items-center gap-1">{locked ? <Lock className="h-3.5 w-3.5" /> : <BookOpen className={`h-3.5 w-3.5 fill-current ${s.book}`} />}</span><span className="mt-1 text-[clamp(0.78rem,2.8vw,1.05rem)] font-black">{s.label}</span><span className="mt-0.5 text-[clamp(0.6rem,2.1vw,0.78rem)] font-black">{locked ? 'TERKUNCI' : s.subtitle}</span></button>); })}
           </div>
           <div className="mt-3 flex w-full items-center gap-2.5 rounded-full bg-[#FFCC00] px-3 py-3 text-black"><BookOpen className="h-5 w-5 shrink-0 fill-current text-[#1FA84F]" /><p className="min-w-0 flex-1 text-[clamp(0.76rem,2.65vw,1.02rem)] font-black">Kamu lagi di {stage.label} — {stage.subtitle}. Fokus sini dulu.</p></div>
-          <JuaraFinalTes />
+          <section aria-label="Juara Minggu Ini" className="mt-3 w-full rounded-[20px] bg-[#111111] p-3 sm:mt-4 sm:p-4 border-[3px] border-[#FFCC00]">
+            <h2 className="text-[clamp(1rem,3.6vw,1.55rem)] font-black leading-tight text-[#FFCC00] [overflow-wrap:anywhere]">JUARA MINGGU INI - FINAL TES</h2>
+            {juaraMingguIni.length === 0 ? (
+              <p className="mt-2 text-sm font-bold text-white/80 [overflow-wrap:anywhere]">Belum ada yang ngerjain Final Tes Marathon minggu ini.</p>
+            ) : (
+              <div className="mt-3 grid gap-2">
+                {juaraMingguIni.map((s, idx) => {
+                  const medals = ['🥇', '🥈', '🥉'];
+                  const poin = s.poin ?? s.score;
+                  const benar = s.benar ?? 0;
+                  const salah = s.salah ?? 0;
+                  return (
+                    <div key={s.id} className="flex items-center gap-3 rounded-[16px] bg-white p-3 text-black">
+                      <span className="text-2xl shrink-0">{medals[idx] ?? '🏅'}</span>
+                      <span className="min-w-0 flex-1"><span className="block font-black leading-tight [overflow-wrap:anywhere]">{s.name} - {s.outlet}</span><span className="block text-xs font-bold text-black/60 [overflow-wrap:anywhere]">{poin} Poin</span></span>
+                      <span className="shrink-0 rounded-full bg-black px-3 py-1 text-xs font-black text-[#FFCC00]">JUARA {idx + 1}</span>
+                    </div>
+                  );
+                })}
+              </div>
+            )}
+          </section>
           <section aria-label="Menu game" className="mt-3 w-full rounded-[20px] bg-white p-3 sm:mt-4 sm:p-4">
             <div className="flex items-center justify-between gap-2"><h2 className="min-w-0 flex-1 text-[clamp(1rem,3.6vw,1.55rem)] font-black leading-tight text-black [overflow-wrap:anywhere]">MENU GAME — Biar Cepat Diingat</h2><Sparkles aria-hidden="true" className="h-5 w-5 shrink-0 text-black" /></div>
             <div className="mt-4 grid w-full grid-cols-3 gap-2 sm:gap-3">{games.map((item) => (<button key={item.kind} type="button" onClick={() => setGame(item.kind)} className="flex min-h-[92px] min-w-0 flex-col items-center justify-center rounded-[20px] bg-[#FFCC00] px-1 py-4 text-center text-black active:scale-[0.97] sm:min-h-[104px]">{item.lines.map((line) => (<span key={line} className="block w-full text-[clamp(0.78rem,2.8vw,1.15rem)] font-black leading-[1.08] tracking-tight [overflow-wrap:anywhere]">{line}</span>))}</button>))}</div>
@@ -526,7 +561,7 @@ export default function App() {
             {scoresLoading ? <p className="mt-4 text-center text-sm font-bold text-white/70">Memuat skor…</p> : filteredScores.length === 0 ? (<p className="mt-4 rounded-2xl bg-white/10 p-4 text-center font-black">Belum ada skor di tanggal ini.</p>) : (
               <div className="mt-4 overflow-hidden rounded-2xl bg-white text-black">
                 <div className="grid grid-cols-[0.9fr_1fr_0.9fr_1fr_0.6fr_0.9fr] gap-1 bg-black px-2 py-2 text-[10px] font-black text-[#FFCC00]"><span>Tanggal</span><span>Nama</span><span>Outlet</span><span>Game</span><span className="text-right">Skor</span><span className="text-right">Keterangan</span></div>
-                {filteredScores.map((s) => { const isMarathon = s.game === 'Final Tes Marathon'; const lulus = isMarathon ? (s.benar ?? 0) > (s.salah ?? 0) : s.score >= 25; return (<div key={s.id} className="grid grid-cols-[0.9fr_1fr_0.9fr_1fr_0.6fr_0.9fr] items-center gap-1 border-t border-black/10 px-2 py-2.5 text-xs font-bold"><span>{s.date || '-'}</span><span>{s.name}</span><span>{s.outlet || '-'}</span><span>{s.game}</span><span className="text-right font-black">{isMarathon && s.benar != null ? `${s.poin ?? s.score} Poin` : `${s.score} / ${s.total}`}</span><span className={`text-right font-black ${lulus ? 'text-[#1FA84F]' : 'text-[#D33A2C]'}`}>{lulus ? 'LULUS ✅' : 'BELUM LULUS ❌'}</span></div>); })}
+                {filteredScores.map((s) => { const isMarathon = s.game === 'Final Tes Marathon'; const lulus = !isMarathon && s.score >= 25; return (<div key={s.id} className="grid grid-cols-[0.9fr_1fr_0.9fr_1fr_0.6fr_0.9fr] items-center gap-1 border-t border-black/10 px-2 py-2.5 text-xs font-bold"><span>{s.date || '-'}</span><span>{s.name}</span><span>{s.outlet || '-'}</span><span>{s.game}</span><span className="text-right font-black">{isMarathon && s.benar != null ? `${s.poin ?? s.score} Poin` : `${s.score} / ${s.total}`}</span><span className={`text-right font-black ${isMarathon ? 'text-black/40' : lulus ? 'text-[#1FA84F]' : 'text-[#D33A2C]'}`}>{isMarathon ? '-' : lulus ? 'LULUS ✅' : 'BELUM LULUS ❌'}</span></div>); })}
               </div>
             )}
             <div className="mt-4 rounded-2xl bg-white/10 p-4"><h3 className="font-black text-[#FFCC00]">Skor kamu • {playerOutlet} — {scoreDate}</h3>{myScores.length === 0 ? <p className="mt-2 text-sm font-bold text-white/80">Belum ada skor kamu di tanggal ini.</p> : (<ul className="mt-2 grid gap-1 text-sm font-bold">{myScores.map((s) => <li key={s.id}>{s.game === 'Final Tes Marathon' && s.benar != null ? `${s.game}: Benar ${s.benar} • Salah ${s.salah ?? 0} • Poin ${s.poin ?? s.score} • Dijawab ${s.dijawab ?? s.total}` : `${s.game}: ${s.score} / ${s.total}`}</li>)}</ul>)}</div>
