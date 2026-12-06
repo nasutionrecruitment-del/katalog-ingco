@@ -1,7 +1,6 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Sparkles, X, Search, ChevronLeft, ChevronRight, Lock, Trophy } from 'lucide-react';
 import JuaraFinalTes from './src/JuaraFinalTes';
-// Tahap 1 photos: only the photos below fit the 19.9 MiB publish cap alongside all 27 Tahap 2 photos; the other Tahap 1 products fall back to the existing illustrations.
 import photoS1FBLI20021 from './29359e94930a980e-image_search_10_ingco_fbli20021_battery_20v_2ah.png';
 import photoS1HGVP01 from './816c8b62c890cdf0-image_search_2_ingco_hgv_p01_rubber_gloves.png';
 import photoS1HTC06001 from './6c9691ab8946877a-image_search_3_ingco_htc06001_tile_cutter_60cm.png';
@@ -35,17 +34,8 @@ import photoS2FBCPK2212 from './a05299a32767b582-image_search_3_ingco_fbcpk2212_
 import photoS2FBLI12153 from './3a09ece16a60d920-image_search_4_ingco_fbli12153_battery_12v_1_5ah.png';
 import photoS2FBLI20011 from './2dc584600ef7776e-image_search_5_ingco_fbli20011_battery_20v_2ah.png';
 
-// Tahap 1 and Tahap 2 show their real product photos from productPhotos.
-
 type ScoreEntry = { id: string; name: string; outlet: string; date: string; game: string; score: number; total: number; benar?: number; salah?: number; dijawab?: number; poin?: number };
-
-function localDateString(d = new Date()) {
-  const y = d.getFullYear();
-  const m = String(d.getMonth() + 1).padStart(2, '0');
-  const day = String(d.getDate()).padStart(2, '0');
-  return `${y}-${m}-${day}`;
-}
-
+function localDateString(d = new Date()) { const y = d.getFullYear(); const m = String(d.getMonth() + 1).padStart(2, '0'); const day = String(d.getDate()).padStart(2, '0'); return `${y}-${m}-${day}`; }
 async function callRecords(action: string, args: Record<string, unknown>) {
   const SB_URL = 'https://bvwjbpmzhndrntsirefq.supabase.co';
   const SB_KEY = 'sb_publishable_Bj7O9Ef4ZVfcb18RIw9pWQ_fArBaInB';
@@ -76,80 +66,1495 @@ async function fetchAllScores(): Promise<ScoreEntry[]> {
     cursor = String(next);
     if (pageRecords.length === 0) break;
   }
-  return all.map((r) => ({ id: r.id, name: String(r.value?.name ?? ''), outlet: String(r.value?.outlet ?? ''), date: String(r.value?.date ?? ''), game: String(r.value?.game ?? ''), score: Number(r.value?.score ?? 0), total: Number(r.value?.total ?? 27), benar: r.value?.benar != null ? Number(r.value.benar) : undefined, salah: r.value?.salah != null ? Number(r.value.salah) : undefined, dijawab: r.value?.dijawab != null ? Number(r.value.dijawab) : undefined, poin: r.value?.poin != null ? Number(r.value.poin) : undefined }));
+  return all.map((r) => ({ id: r.id,
+    name: String(r.value?.name ?? ''), outlet: String(r.value?.outlet ?? ''), date: String(r.value?.date ?? ''), game: String(r.value?.game ?? ''), score: Number(r.value?.score ?? 0), total: Number(r.value?.total ?? 27), benar: r.value?.benar != null ? Number(r.value.benar) : undefined, salah: r.value?.salah != null ? Number(r.value.salah) : undefined, dijawab: r.value?.dijawab != null ? Number(r.value.dijawab) : undefined, poin: r.value?.poin != null ? Number(r.value.poin) : undefined }));
 }
 
 type StageId = 1 | 2 | 3;
 type GameKind = 'kode' | 'gambar' | 'fungsi' | 'marathon';
-
-type Product = {
-  number: number;
-  code: string;
-  name: string;
-  variant: string;
-  spec: string;
-  kind?: string;
-};
-
+type Product = { number: number; code: string; name: string; variant: string; spec: string; kind?: string };
 const productPhotos: Record<string, string> = {
-  FBLI20021: photoS1FBLI20021,
-  'HGV P01': photoS1HGVP01,
-  HTC06001: photoS1HTC06001,
-  HTC08001: photoS1HTC08001,
-  SPG3508: photoS1SPG3508,
-  AAC1408: photoS2AAC1408,
-  AB8038: photoS2AB8038,
-  ACN50401: photoS2ACN50401,
-  AG200018: photoS2AG200018,
-  AIW341302: photoS2AIW341302,
-  BG61502: photoS2BG61502,
-  CABLI20428: photoS2CABLI20428,
-  CAGLI7601: photoS2CAGLI7601,
-  CBNLI2068: photoS2CBNLI2068,
-  CCVLI2025021: photoS2CCVLI2025021,
-  CDLI12456: photoS2CDLI12456,
-  CGTLI20301: photoS2CGTLI20301,
-  CTHLI20018: photoS2CTHLI20018,
-  CIDLI12206: photoS2CIDLI12206,
-  CIRLI2028: photoS2CIRLI2028,
-  CMGLI0801: photoS2CMGLI0801,
-  CPWLI20382: photoS2CPWLI20382,
-  CRCLI2005: photoS2CRCLI2005,
-  CRLI20401: photoS2CRLI20401,
-  CSLI20042: photoS2CSLI20042,
-  CSLI1851: photoS2CSLI1851,
-  CTVLI20018: photoS2CTVLI20018,
-  CVLI20158: photoS2CVLI20158,
-  DCM62001: photoS2DCM62001,
-  FBCPK2212: photoS2FBCPK2212,
-  FBLI12153: photoS2FBLI12153,
-  FBLI20011: photoS2FBLI20011,
+  FBLI20021: photoS1FBLI20021, 'HGV P01': photoS1HGVP01, HTC06001: photoS1HTC06001, HTC08001: photoS1HTC08001, SPG3508: photoS1SPG3508,
+  AAC1408: photoS2AAC1408, AB8038: photoS2AB8038, ACN50401: photoS2ACN50401, AG200018: photoS2AG200018, AIW341302: photoS2AIW341302, BG61502: photoS2BG61502,
+  CABLI20428: photoS2CABLI20428, CAGLI7601: photoS2CAGLI7601, CBNLI2068: photoS2CBNLI2068, CCVLI2025021: photoS2CCVLI2025021, CDLI12456: photoS2CDLI12456, CGTLI20301: photoS2CGTLI20301, CTHLI20018: photoS2CTHLI20018, CIDLI12206: photoS2CIDLI12206, CIRLI2028: photoS2CIRLI2028, CMGLI0801: photoS2CMGLI0801, CPWLI20382: photoS2CPWLI20382, CRCLI2005: photoS2CRCLI2005, CRLI20401: photoS2CRLI20401, CSLI20042: photoS2CSLI20042, CSLI1851: photoS2CSLI1851, CTVLI20018: photoS2CTVLI20018, CVLI20158: photoS2CVLI20158, DCM62001: photoS2DCM62001, FBCPK2212: photoS2FBCPK2212, FBLI12153: photoS2FBLI12153, FBLI20011: photoS2FBLI20011,
 };
-
 const stages = [
-  { id: 1 as StageId, label: 'TAHAP 1', subtitle: '25 Best Product', book: 'text-[#1FA84F]', totalLabel: '25 Best Product' },
-  { id: 2 as StageId, label: 'TAHAP 2', subtitle: '27 Produk', book: 'text-[#2B7FFF]', totalLabel: '27 Produk' },
-  { id: 3 as StageId, label: 'TAHAP 3', subtitle: '28 Produk', book: 'text-[#FF7A00]', totalLabel: '28 Produk' },
+  { id: 1 as StageId, label: 'TAHAP 1',
+    subtitle: '25 Best Product',
+    book: 'text-[#1FA84F]',
+    totalLabel: '25 Best Product' },
+  { id: 2 as StageId, label: 'TAHAP 2',
+    subtitle: '27 Produk',
+    book: 'text-[#2B7FFF]',
+    totalLabel: '27 Produk' },
+  { id: 3 as StageId, label: 'TAHAP 3',
+    subtitle: '28 Produk',
+    book: 'text-[#FF7A00]',
+    totalLabel: '28 Produk' },
 ];
-
 const games: { kind: GameKind; lines: string[] }[] = [
   { kind: 'kode', lines: ['Tebak Kode'] },
   { kind: 'gambar', lines: ['Tebak', 'Gambar'] },
   { kind: 'fungsi', lines: ['Tebak', 'Fungsi'] },
 ];
-
 const gameCopy: Record<GameKind, { title: string; text: string }> = {
   kode: { title: 'Tebak Kode', text: 'Lihat nama produknya, lalu tebak kodenya. Cocok untuk menghafal 27 Produk di tahap ini.' },
   gambar: { title: 'Tebak Gambar', text: 'Lihat foto produknya, lalu tebak nama produknya. Perhatikan bentuk dan fungsinya.' },
   fungsi: { title: 'Tebak Fungsi', text: 'Baca fungsinya, lalu tebak produk apa yang dimaksud. Fokus satu tahap sampai hafal.' },
   marathon: { title: 'Final Tes Marathon', text: 'Soal diacak tiap sesi, tidak ada soal yang sama persis 2x dalam 1 sesi. Timer tidak bisa di-pause.' },
 };
-
 type MarathonType = 'foto-kode' | 'nama-kode' | 'kode-nama' | 'spek';
 type MarathonQuestion = { type: MarathonType; product: Product; statement: string; correctStatement: string; correct: string; options: string[]; isTrue: boolean };
 type MarathonState = { id: string; endAt: number; remaining: number; current: MarathonQuestion; selected: string | null; answered: number; correct: number; wrong: number; points: number; phase: 'playing' | 'finished'; saveError: string | null };
+const marathonSpecs: Record<string, {
+    true: string;
+    false: string }> = {
+  AAC1408: {
+    true: 'AAC1408 memompa ban pakai colokan mobil 12V',
+    false: 'AAC1408 memompa ban pakai colokan mobil 220V' },
+  AB8038: {
+    true: 'AB8038 adalah blower 800 watt',
+    false: 'AB8038 adalah blower 1200 watt' },
+  ACN50401: {
+    true: 'ACN50401 menembakkan paku / staples pakai angin kompresor',
+    false: 'ACN50401 menembakkan paku / staples pakai baterai' },
+  AG200018: {
+    true: 'AG200018 adalah angle grinder 2000 watt mata 7 inci',
+    false: 'AG200018 adalah angle grinder 2000 watt mata 4 inci' },
+  AIW341302: {
+    true: 'AIW341302 adalah impact wrench angin 3/4 inci',
+    false: 'AIW341302 adalah impact wrench angin 1/2 inci' },
+  BG61502: {
+    true: 'BG61502 adalah bench grinder 6 inci, 150W',
+    false: 'BG61502 adalah bench grinder 8 inci, 150W' },
+  CABLI20428: {
+    true: 'CABLI20428 adalah blower tanpa kabel baterai 20V',
+    false: 'CABLI20428 adalah blower tanpa kabel baterai 12V' },
+  CAGLI7601: {
+    true: 'CAGLI7601 adalah mini angle grinder 20V mata 3 inci',
+    false: 'CAGLI7601 adalah mini angle grinder 20V mata 5 inci' },
+  CBNLI2068: {
+    true: 'CBNLI2068 adalah brad nailer tanpa kabel baterai 20V',
+    false: 'CBNLI2068 adalah brad nailer tanpa kabel baterai 12V' },
+  CCVLI2025021: {
+    true: 'CCVLI2025021 adalah vibrator beton tanpa kabel 20V',
+    false: 'CCVLI2025021 adalah vibrator beton pakai kabel' },
+  CDLI12456: {
+    true: 'CDLI12456 adalah bor 12V',
+    false: 'CDLI12456 adalah bor 20V' },
+  CGTLI20301: {
+    true: 'CGTLI20301 adalah grass trimmer tanpa kabel 20V',
+    false: 'CGTLI20301 adalah grass trimmer tanpa kabel 12V' },
+  CTHLI20018: {
+    true: 'CTHLI20018 adalah hedge trimmer 20V',
+    false: 'CTHLI20018 adalah hedge trimmer 12V' },
+  CIDLI12206: {
+    true: 'CIDLI12206 adalah impact drill 12V',
+    false: 'CIDLI12206 adalah impact drill 20V' },
+  CIRLI2028: {
+    true: 'CIRLI2028 adalah impact driver 20V',
+    false: 'CIRLI2028 adalah impact driver 12V' },
+  CMGLI0801: {
+    true: 'CMGLI0801 adalah mini die grinder baterai 8V',
+    false: 'CMGLI0801 adalah mini die grinder baterai 20V' },
+  CPWLI20382: {
+    true: 'CPWLI20382 adalah jet cleaner tanpa kabel 20V',
+    false: 'CPWLI20382 adalah jet cleaner pakai kabel' },
+  CRCLI2005: {
+    true: 'CRCLI2005 adalah cable cutter hidrolik pakai baterai',
+    false: 'CRCLI2005 adalah cable cutter manual' },
+  CRLI20401: {
+    true: 'CRLI20401 adalah planer / serut kayu tanpa kabel 20V',
+    false: 'CRLI20401 adalah planer / serut kayu tanpa kabel 12V' },
+  CSLI20042: {
+    true: 'CSLI20042 adalah spray gun tanpa kabel 20V',
+    false: 'CSLI20042 adalah spray gun pakai kabel' },
+  CSLI1851: {
+    true: 'CSLI1851 adalah circular saw 20V mata 185 mm',
+    false: 'CSLI1851 adalah circular saw 20V mata 140 mm' },
+  CTVLI20018: {
+    true: 'CTVLI20018 adalah tile vibrator 20V',
+    false: 'CTVLI20018 adalah tile vibrator 12V' },
+  CVLI20158: {
+    true: 'CVLI20158 adalah vacuum mini tanpa kabel 20V',
+    false: 'CVLI20158 adalah vacuum mini tanpa kabel 12V' },
+  DCM62001: {
+    true: 'DCM62001 adalah clamp meter untuk ukur arus listrik',
+    false: 'DCM62001 adalah clamp meter untuk ukur tekanan ban' },
+  FBCPK2212: {
+    true: 'FBCPK2212 adalah paket 2 baterai 20V 2.0Ah + 1 charger',
+    false: 'FBCPK2212 adalah paket 1 baterai 20V 2.0Ah + 1 charger' },
+  FBLI12153: {
+    true: 'FBLI12153 adalah baterai 12V 1.5Ah bisa dicas Type-C',
+    false: 'FBLI12153 adalah baterai 20V 1.5Ah bisa dicas Type-C' },
+  FBLI20011: {
+    true: 'FBLI20011 adalah baterai 20V 2.0Ah',
+    false: 'FBLI20011 adalah baterai 20V 4.0Ah' },
+};
+function buildMarathonQuestion(used: Set<string>): MarathonQuestion | null {
+  for (let attempt = 0; attempt < 100; attempt++) {
+    const types: MarathonType[] = ['foto-kode', 'nama-kode', 'kode-nama', 'spek'];
+    const type = types[Math.floor(Math.random() * types.length)];
+    const product = stage2Products[Math.floor(Math.random() * stage2Products.length)];
+    if (type === 'spek') {
+      const spec = marathonSpecs[product.code];
+      if (!spec) continue;
+      const isTrue = Math.random() < 0.5;
+      const key = `spek-${product.code}-${isTrue ? 'true' : 'false'}`;
+      if (used.has(key)) continue;
+      used.add(key);
+      return { type, product, statement: isTrue ? spec.true : spec.false, correctStatement: spec.true, correct: isTrue ? 'BENAR' : 'SALAH', options: ['BENAR', 'SALAH'], isTrue };
+    }
+    const key = `${type}-${product.code}`;
+    if (used.has(key)) continue;
+    used.add(key);
+    if (type === 'kode-nama') {
+      const correct = product.name;
+      const wrong = shuffleArray(stage2Products.filter((p) => p.name !== correct)).map((p) => p.name).filter((v, i, a) => a.indexOf(v) === i).slice(0, 3);
+      if (wrong.length < 3) continue;
+      return { type, product, statement: '', correctStatement: '', correct, options: shuffleArray([correct, ...wrong]), isTrue: true };
+    }
+    const correct = product.code;
+    const wrong = shuffleArray(stage2Products.filter((p) => p.code !== correct)).map((p) => p.code).slice(0, 3);
+    return { type, product, statement: '', correctStatement: '', correct, options: shuffleArray([correct, ...wrong]), isTrue: true };
+  }
+  return null;
+}
+function formatMarathonTime(ms: number) { const m = Math.floor(ms / 60000); const s = Math.floor((ms % 60000) / 1000); const milli = ms % 1000; return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}:${String(milli).padStart(3, '0')}`; }
+const kegunaanTahap2: Record<string, string> = {
+  AAC1408: "Memompa / mengisi angin ban mobil, motor, dan bola. Praktis dibawa karena pakai colokan mobil 12V.",
+  AB8038: "Meniup debu dan daun, sekaligus bisa menyedot debu dengan kantong penampung. Untuk bersih-bersih bengkel dan halaman.",
+  ACN50401: "Menembakkan paku tembak (brad nail) dan staples ke kayu pakai angin kompresor. Untuk rangka kayu, list, dan furniture.",
+  AG200018: "Memotong dan menggerinda besi / logam dengan mata 7 inci. Untuk pekerjaan potong besi yang besar dan berat.",
+  AIW341302: "Membuka dan mengencangkan baut besar ukuran 3/4 inci pakai angin. Untuk bengkel truk, alat berat, dan roda besar.",
+  BG61502: "Mengasah dan meratakan mata pisau, pahat, mata bor, dan perkakas logam di atas meja kerja.",
+  CABLI20428: "Meniup daun dan debu tanpa kabel, pakai baterai 20V. Untuk bersih-bersih halaman dan bengkel.",
+  CAGLI7601: "Memotong dan menggerinda kecil dengan mata 3 inci tanpa kabel. Untuk potong pipa, keramik kecil, dan detail logam.",
+  CBNLI2068: "Menembakkan paku tembak kecil ke kayu tanpa kabel. Untuk list kayu, rangka ringan, dan furniture.",
+  CCVLI2025021: "Memadatkan adukan beton supaya tidak berongga saat pengecoran. Untuk cor tiang, balok, dan lantai.",
+  CDLI12456: "Mengebor kayu, besi tipis, dan memasang / melepas sekrup pakai baterai 12V. Bor ringan untuk kerja harian.",
+  CGTLI20301: "Memotong rumput dan merapikan pinggiran taman tanpa kabel. Untuk halaman rumah dan taman.",
+  CTHLI20018: "Memangkas dan merapikan pagar tanaman / semak tanpa kabel. Untuk taman dan halaman.",
+  CIDLI12206: "Mengebor tembok, kayu, dan besi tipis dengan fungsi impact, pakai baterai 12V. Bor ringan untuk pasang-pasang di rumah.",
+  CIRLI2028: "Memasang dan melepas sekrup / baut dengan hentakan (impact) tanpa kabel. Untuk rakit furniture dan kerja kayu.",
+  CMGLI0801: "Menggerinda, mengukir, dan menghaluskan detail kecil pakai baterai 8V. Untuk kerajinan, poles kecil, dan finishing.",
+  CPWLI20382: "Menyemprot air bertekanan tanpa kabel untuk mencuci motor, mobil, dan lantai. Pakai baterai 20V.",
+  CRCLI2005: "Memotong kabel besar / kabel tembaga dengan tenaga hidrolik baterai. Untuk kerja instalasi listrik.",
+  CRLI20401: "Menyerut dan meratakan permukaan kayu tanpa kabel. Untuk merapikan papan dan kusen kayu.",
+  CSLI20042: "Menyemprot cat ke tembok, pagar, dan furniture tanpa kabel. Untuk pengecatan lebih cepat dan rata.",
+  CSLI1851: "Memotong papan kayu, triplek, dan multiplek dengan mata 185mm tanpa kabel. Untuk kerja kayu dan bangunan.",
+  CTVLI20018: "Meratakan dan merekatkan keramik / granit ke adukan dengan getaran. Supaya keramik tidak kopong.",
+  CVLI20158: "Menyedot debu kecil di mobil, meja kerja, dan sudut ruangan tanpa kabel. Vakum mini pakai baterai 20V.",
+  DCM62001: "Mengukur arus listrik, tegangan, dan memeriksa kabel tanpa memutus rangkaian. Untuk cek instalasi listrik.",
+  FBCPK2212: "Paket 2 baterai 20V 2.0Ah + 1 charger. Sumber tenaga cadangan untuk semua perkakas 20V.",
+  FBLI12153: "Baterai 12V 1.5Ah untuk perkakas 12V (S12). Bisa dicas lewat Type-C.",
+  FBLI20011: "Baterai 20V 2.0Ah untuk semua perkakas 20V. Tenaga cadangan untuk kerja tanpa kabel.",
+};
 
-const marathonSpecs: Record<string, { true: string; false: string }> = {
-  AAC1408: { true: 'AAC1408 memompa ban pakai colokan mobil 12V', false: 'AAC1408 memompa ban pakai colokan mobil 220V' },
-  AB8038: { true: 'AB8038 adalah blower 800 watt', false: 'AB8038 adalah blower 1200 watt' },
-  ACN50401: { true: 'ACN50401 men
+const stage1Products: Product[] = [
+  { number: 1,
+    code: 'CAGLI261021',
+    name: 'MESIN GERINDA 20V',
+    variant: 'BRUSHLESS (1B&1FC)',
+    spec: '20V | BRUSHLESS | 1 BATERAI & 1 CHARGER',
+    kind: 'grinder' },
+  { number: 2,
+    code: 'CIDLI20668',
+    name: 'MESIN BOR IMPACT 20V',
+    variant: '66 N.m',
+    spec: '20V | IMPACT DRILL | 66 N.m',
+    kind: 'drill' },
+  { number: 3,
+    code: 'CIDLI209685',
+    name: 'MESIN BOR IMPACT 20V',
+    variant: '96 N.m',
+    spec: '20V | IMPACT DRILL | 96 N.m',
+    kind: 'drill' },
+  { number: 4,
+    code: 'CIWLI201356',
+    name: 'MESIN BUKA BAUT CORDLESS 3/4" 20V',
+    variant: '1.350 N.m (2B&1C)',
+    spec: '20V | 3/4" | 1.350 N.m | 2 BATERAI & 1 CHARGER',
+    kind: 'wrench' },
+  { number: 5,
+    code: 'CIWLI20451',
+    name: 'MESIN BUKA BAUT CORDLESS 20V',
+    variant: '405 N.m',
+    spec: '20V | IMPACT WRENCH | 405 N.m',
+    kind: 'wrench' },
+  { number: 6,
+    code: 'CIWLI20551',
+    name: 'MESIN BUKA BAUT 1/2" CORDLESS 20V',
+    variant: '550 N.m',
+    spec: '20V | 1/2" | 550 N.m',
+    kind: 'wrench' },
+  { number: 7,
+    code: 'CIWLI2085',
+    name: 'MESIN BUKA BAUT 20V',
+    variant: '2B 4.0AH & 1FC',
+    spec: '20V | 2 BATERAI 4.0AH & 1 CHARGER',
+    kind: 'wrench' },
+  { number: 8,
+    code: 'CSLI1402',
+    name: 'MESIN CIRCULAR SAW MINI CORDLESS 20V',
+    variant: 'BRUSHLESS',
+    spec: '20V | MINI | BRUSHLESS',
+    kind: 'saw' },
+  { number: 9,
+    code: 'CTL12005',
+    name: 'TANG PRESS SKUN LITHIUM',
+    variant: '2 BATERAI 5 AH',
+    spec: 'LITHIUM | 2 BATERAI 5 AH',
+    kind: 'crimper' },
+  { number: 10,
+    code: 'ED15038',
+    name: 'MESIN BOR LISTRIK 10MM',
+    variant: 'LISTRIK',
+    spec: '10MM | MESIN BOR LISTRIK',
+    kind: 'drill-corded' },
+  { number: 11,
+    code: 'FBLI20021',
+    name: 'BATERAI 20V LITHIUM-ION',
+    variant: '4AH',
+    spec: '20V | LITHIUM-ION | 4.0 AH',
+    kind: 'battery' },
+  { number: 12,
+    code: 'HGCG02-XL',
+    name: 'SARUNG TANGAN SAFETY',
+    variant: 'DOZEN • XL',
+    spec: 'SAFETY | PER LUSIN | XL',
+    kind: 'glove' },
+  { number: 13,
+    code: 'HGV P01',
+    name: 'SARUNG TANGAN KARET TEBAL',
+    variant: 'KARET TEBAL',
+    spec: 'KARET TEBAL | SAFETY',
+    kind: 'glove-rubber' },
+  { number: 14,
+    code: 'HTC06001',
+    name: 'ALAT POTONG GRANIT MANUAL',
+    variant: '60CM',
+    spec: 'MANUAL | 60 CM',
+    kind: 'cutter' },
+  { number: 15,
+    code: 'HTC08001',
+    name: 'ALAT POTONG GRANIT MANUAL',
+    variant: '80CM',
+    spec: 'MANUAL | 80 CM',
+    kind: 'cutter' },
+  { number: 16,
+    code: 'HTCS261368',
+    name: 'TOOLSET',
+    variant: '136 PCS',
+    spec: 'SET LENGKAP | 136 PCS',
+    kind: 'toolset' },
+  { number: 17,
+    code: 'ID6808',
+    name: 'MESIN BOR 13MM 680W',
+    variant: '+ 1 SET AKDB0801',
+    spec: '13MM | 680W | + 1 SET AKDB0801',
+    kind: 'drill-corded' },
+  { number: 18,
+    code: 'PDB130018',
+    name: 'MESIN DEMOLITION MODEL BOR',
+    variant: '7KG',
+    spec: 'MODEL BOR | 7 KG',
+    kind: 'demolition' },
+  { number: 19,
+    code: 'PDB17008',
+    name: 'MESIN DEMOLITION MODEL PH 65',
+    variant: '16KG',
+    spec: 'MODEL PH 65 | 16 KG',
+    kind: 'demolition' },
+  { number: 20,
+    code: 'PL5508',
+    name: 'MESIN KETAM KAYU',
+    variant: '550W',
+    spec: '550W | KETAM KAYU',
+    kind: 'planer' },
+  { number: 21,
+    code: 'RGH9028',
+    name: 'MESIN ROTARY HAMMER 26MM',
+    variant: '800 WATT',
+    spec: '26MM | 800 WATT',
+    kind: 'rotary' },
+  { number: 22,
+    code: 'RGH9028-2',
+    name: 'MESIN ROTARY 26MM 800W',
+    variant: '+ ADAPTOR',
+    spec: '26MM | 800W | + ADAPTOR',
+    kind: 'rotary' },
+  { number: 23,
+    code: 'RH10506',
+    name: 'MESIN ROTARY HAMMER 26MM',
+    variant: '4.5J',
+    spec: '26MM | 4.5 JOULE',
+    kind: 'rotary' },
+  { number: 24,
+    code: 'RH18008',
+    name: 'MESIN ROTARY HAMMER 36MM',
+    variant: '36MM',
+    spec: '36MM | ROTARY HAMMER',
+    kind: 'rotary' },
+  { number: 25,
+    code: 'SPG3508',
+    name: 'SPRAY GUN LISTRIK',
+    variant: 'HD',
+    spec: 'LISTRIK | HD',
+    kind: 'spray' },
+];
+const stage2Products: Product[] = [
+  { number: 1,
+    code: 'AAC1408',
+    name: 'KOMPRESOR MINI',
+    variant: 'MINI',
+    spec: 'KOMPRESOR MINI | PORTABEL',
+    kind: 'compressor' },
+  { number: 2,
+    code: 'AB8038',
+    name: 'MESIN BLOWER ANGIN 800 WATT',
+    variant: '800 WATT',
+    spec: '800 WATT | BLOWER ANGIN',
+    kind: 'blower' },
+  { number: 3,
+    code: 'ACN50401',
+    name: 'HEKTER TEMBAK ANGIN',
+    variant: 'ABN10301',
+    spec: 'ANGIN | HEKTER TEMBAK | ABN10301',
+    kind: 'nailer' },
+  { number: 4,
+    code: 'AG200018',
+    name: 'MESIN GERINDA 7" 2000W INDUSTRIAL',
+    variant: 'INDUSTRIAL',
+    spec: '7" | 2000W | INDUSTRIAL',
+    kind: 'grinder' },
+  { number: 5,
+    code: 'AIW341302',
+    name: 'PEMBUKA RODA ANGIN/AIR IMPACT 19MM',
+    variant: '3/4"',
+    spec: 'ANGIN/AIR IMPACT | 19MM | 3/4"',
+    kind: 'impact-wrench-air' },
+  { number: 6,
+    code: 'BG61502',
+    name: 'MESIN GERINDA DUDUK 6"',
+    variant: '6"',
+    spec: 'GERINDA DUDUK | 6"',
+    kind: 'bench-grinder' },
+  { number: 7,
+    code: 'CABLI20428',
+    name: 'MESIN BLOWER HD 20V',
+    variant: 'BRUSHLESS',
+    spec: '20V | HD | BRUSHLESS',
+    kind: 'blower' },
+  { number: 8,
+    code: 'CAGLI7601',
+    name: 'MESIN GERINDA 3" 20V',
+    variant: '3"',
+    spec: '20V | 3"',
+    kind: 'grinder' },
+  { number: 9,
+    code: 'CBNLI2068',
+    name: 'HEKTER TEMBAK CORDLESS 20V 35MM',
+    variant: '35MM',
+    spec: '20V | CORDLESS | 35MM',
+    kind: 'nailer' },
+  { number: 10,
+    code: 'CCVLI2025021',
+    name: 'MESIN VIBRATOR CORDLESS 20V',
+    variant: '2B&1FC',
+    spec: '20V | 2 BATERAI & 1 CHARGER',
+    kind: 'vibrator' },
+  { number: 11,
+    code: 'CDLI12456',
+    name: 'MESIN BOR CORDLESS 12V',
+    variant: '1B+M.OBENG',
+    spec: '12V | CORDLESS | 1 BATERAI + M.OBENG',
+    kind: 'drill' },
+  { number: 12,
+    code: 'CGTLI20301',
+    name: 'MESIN POTONG RUMPUT 20V',
+    variant: '1B&1FC',
+    spec: '20V | 1 BATERAI & 1 CHARGER',
+    kind: 'grass' },
+  { number: 13,
+    code: 'CTHLI20018',
+    name: 'MESIN PANGKAS DAHAN CORDLESS 20V HD',
+    variant: 'HD',
+    spec: '20V | CORDLESS | HD',
+    kind: 'hedge' },
+  { number: 14,
+    code: 'CIDLI12206',
+    name: 'MESIN BOR IMPACT CORDLESS 12V*',
+    variant: '2B TYPE C',
+    spec: '12V | CORDLESS | 2 BATERAI | TYPE C',
+    kind: 'drill' },
+  { number: 15,
+    code: 'CIRLI2028',
+    name: 'MESIN IMPACT DRIVER 20V',
+    variant: '2B&1FC',
+    spec: '20V | 2 BATERAI & 1 CHARGER',
+    kind: 'impact-driver' },
+  { number: 16,
+    code: 'CMGLI0801',
+    name: 'MESIN MINI DIE GRINDER 8V',
+    variant: '8V',
+    spec: '8V | MINI DIE GRINDER',
+    kind: 'die-grinder' },
+  { number: 17,
+    code: 'CPWLI20382',
+    name: 'MESIN JET CLEANER CORDLESS 20V',
+    variant: '20V',
+    spec: '20V | CORDLESS | JET CLEANER',
+    kind: 'jet-cleaner' },
+  { number: 18,
+    code: 'CRCLI2005',
+    name: 'MESIN POTONG PENGUPAS KABEL HIDROLIK BATERAI',
+    variant: 'HIDROLIK BATERAI',
+    spec: 'HIDROLIK | BATERAI | POTONG & PENGUPAS KABEL',
+    kind: 'cable-cutter' },
+  { number: 19,
+    code: 'CRLI20401',
+    name: 'MESIN KETAM CORDLESS 20V',
+    variant: '20V',
+    spec: '20V | CORDLESS | KETAM',
+    kind: 'planer' },
+  { number: 20,
+    code: 'CSLI20042',
+    name: 'SPRAY GUN CORDLESS 20V',
+    variant: '1B+1FC',
+    spec: '20V | CORDLESS | 1 BATERAI + 1 CHARGER',
+    kind: 'spray' },
+  { number: 21,
+    code: 'CSLI1851',
+    name: 'MESIN CIRCULAR SAW CORDLESS 20V',
+    variant: '20V',
+    spec: '20V | CORDLESS | CIRCULAR SAW',
+    kind: 'saw' },
+  { number: 22,
+    code: 'CTVLI20018',
+    name: 'MESIN VIBRASI UBIN 20V',
+    variant: '1B&1FC',
+    spec: '20V | 1 BATERAI & 1 CHARGER',
+    kind: 'tile-vibrator' },
+  { number: 23,
+    code: 'CVLI20158',
+    name: 'VACUUM CLEANER MINI 20V',
+    variant: '20V',
+    spec: '20V | MINI | VACUUM CLEANER',
+    kind: 'vacuum' },
+  { number: 24,
+    code: 'DCM62001',
+    name: 'TANG AMPERE DIGITAL',
+    variant: 'DIGITAL',
+    spec: 'DIGITAL | TANG AMPERE',
+    kind: 'multimeter' },
+  { number: 25,
+    code: 'FBCPK2212',
+    name: 'BATERAI PAKET 2B 20V 2AH + 1FC',
+    variant: '2B 20V 2AH + 1FC',
+    spec: '20V | 2AH | 2 BATERAI + 1 CHARGER',
+    kind: 'battery-pack' },
+  { number: 26,
+    code: 'FBLI12153',
+    name: 'BATERAI 1.5 AH TYPE C',
+    variant: 'TYPE C',
+    spec: '1.5 AH | TYPE C',
+    kind: 'battery' },
+  { number: 27,
+    code: 'FBLI20011',
+    name: 'BATERAI LITHIUM-ION 20V 2AH',
+    variant: '2AH',
+    spec: '20V | LITHIUM-ION | 2.0 AH',
+    kind: 'battery' },
+];
+const stage3Products: Product[] = [
+  { number: 1,
+    code: 'FBLI20031',
+    name: 'BATERAI LITHIUM-ION 20V 5AH',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 2,
+    code: 'FCLI2001',
+    name: 'FAST CHARGER LITHIUM-ION 20V',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 3,
+    code: 'FCLI20411',
+    name: 'FAST INTELLIGENT CHARGER CORDLESS',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 4,
+    code: 'FS3216',
+    name: 'MESIN SANDER PANJANG',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 5,
+    code: 'HDCP58206',
+    name: 'TANG POTONG MULTIFUNGSI',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 6,
+    code: 'HDCD28150',
+    name: 'JANGKA SORONG DIGITAL 6"',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 7,
+    code: 'HDCP08168',
+    name: 'TANG POTONG 6"',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 8,
+    code: 'HG205086',
+    name: 'MESIN HEAT GUN INDUSTRIAL',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 9,
+    code: 'HGMG01-XL',
+    name: 'SARUNG TANGAN MEKANIK HD',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 10,
+    code: 'HGN64',
+    name: 'SARUNG TANGAN PROYEK',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 11,
+    code: 'HGVL05',
+    name: 'SARUNG TANGAN LATEX TEBAL',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 12,
+    code: 'HKPS28318',
+    name: 'TANG KARET INDUSTRIAL SET 3 PCS',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 13,
+    code: 'HPWR20008',
+    name: 'MESIN JET CLEANER INDUSTRIAL 2000W',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 14,
+    code: 'HRS108',
+    name: 'TANG RIVET 10,5"',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 15,
+    code: 'HSDT1408',
+    name: 'TESTPEN KECIL',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 16,
+    code: 'HSMT08519',
+    name: 'METERAN KARET AUTOSTOP 5M X 19MM',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 17,
+    code: 'HSMT08825',
+    name: 'METERAN KARET AUTOSTOP 8M X 25MM',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 18,
+    code: 'HTCS273561',
+    name: 'TOOLSET 356 PCS',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 19,
+    code: 'HTSN0110S',
+    name: 'GUNTING PURING GAGANG KARET 10"',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 20,
+    code: 'HTSK6118',
+    name: 'CUTTER MINI SERBAGUNA (5MATA)',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 21,
+    code: 'ING-MMA13049',
+    name: 'TRAFO LAS LISTRIK 130A',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 22,
+    code: 'ING-MMA16049',
+    name: 'TRAFO LAS LISTRIK 160A',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 23,
+    code: 'JS57028',
+    name: 'MESIN JIG SAW INDUSTRIAL',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 24,
+    code: 'MG13328',
+    name: 'MESIN MINI DIE GRINDER HD',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 25,
+    code: 'PLM6001',
+    name: 'MESIN TRIMMER',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 26,
+    code: 'PS2416',
+    name: '(MESIN SANDER PETAK)',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 27,
+    code: 'RS7508',
+    name: 'MESIN RECIPROCATING SAW',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+  { number: 28,
+    code: 'SPG5008',
+    name: 'SPRAY GUN LISTRIK INDUSTRIAL (SELANG)',
+    variant: '80 HOT ITEM',
+    spec: '80 HOT ITEM',
+    kind: 'placeholder' },
+];
+const productsByStage: Record<StageId, Product[]> = { 1: stage1Products, 2: stage2Products, 3: stage3Products };
+function ProductArt({ view, kind, code }: { view: number; kind?: string; code: string }) {
+  const photo = productPhotos[code];
+  if (photo) return (<img
+    src={photo}
+    alt={`Foto produk ${code}`}
+    className="h-full w-full bg-white object-contain" />);
+  if (kind === 'placeholder') return (<div
+    className="flex h-full w-full flex-col items-center justify-center bg-[#EDEFF2] px-3 py-6 text-center">
+<span
+    className="text-[11px] font-black tracking-[0.18em] text-black/45">80 HOT ITEM</span>
+<span
+    className="mt-2 w-full text-sm font-black leading-tight text-black/70 [overflow-wrap:anywhere]">{code}</span>
+</div>);
+  return (<svg viewBox="0 0 320 190"
+    className="h-full w-full" role="img"
+    aria-label={`Ilustrasi produk INGCO ${code}`}>
+<text x="12" y="22" fontSize="11" fontWeight="900" fill="#111" fontFamily="Archivo, sans-serif">{code}</text>
+<rect x="112" y="58" width="132" height="58" rx="24" fill="#FFCC00" stroke="#111" strokeWidth="4" />
+<text x="178" y="93" textAnchor="middle" fontSize="17" fontWeight="900" fill="#111" fontFamily="Archivo, sans-serif">INGCO</text>
+<rect x="150" y="112" width="58" height="18" rx="8" fill="#111" />
+</svg>);
+}
+type QuizQuestion = { product: Product; correct: string; options: string[] };
+type QuizState = { id: string; kind: GameKind; questions: QuizQuestion[]; index: number; selected: string | null; score: number };
+function shuffleArray<T>(items: T[]): T[] { return [...items].sort(() => Math.random() - 0.5); }
+function buildQuestions(kind: GameKind): QuizQuestion[] {
+  const picked = shuffleArray(stage2Products).slice(0, 27);
+  return picked.map((product) => {
+    const correct = kind === 'kode' ? product.code : product.name;
+    const pool = stage2Products.filter((p) => (kind === 'kode' ? p.code : p.name) !== correct);
+    const wrong = shuffleArray(pool).slice(0, 3).map((p) => (kind === 'kode' ? p.code : p.name));
+    return { product, correct, options: shuffleArray([correct, ...wrong]) };
+  });
+}
+
+export default function App() {
+  const [stageId, setStageId] = useState<StageId>(2);
+  const [game, setGame] = useState<GameKind | null>(null);
+  const [quiz, setQuiz] = useState<QuizState | null>(null);
+  const [playerName, setPlayerName] = useState<string | null>(null);
+  const [playerOutlet, setPlayerOutlet] = useState<string | null>(null);
+  const [profileId, setProfileId] = useState<string | null>(null);
+  const [profileLoading, setProfileLoading] = useState(true);
+  const [profileError, setProfileError] = useState<string | null>(null);
+  const [loginName, setLoginName] = useState('');
+  const [loginOutlet, setLoginOutlet] = useState('');
+  const [loginError, setLoginError] = useState<string | null>(null);
+  const [loginBusy, setLoginBusy] = useState(false);
+  const [scores, setScores] = useState<ScoreEntry[]>([]);
+  const [scoresLoading, setScoresLoading] = useState(false);
+  const [scoresError, setScoresError] = useState<string | null>(null);
+  const [scoresOffline, setScoresOffline] = useState(false);
+  const cachedScoresRef = useRef<ScoreEntry[]>([]);
+  const [showScores, setShowScores] = useState(false);
+  const [scoreDate, setScoreDate] = useState(localDateString());
+  const [scoreFilter, setScoreFilter] = useState<'Semua' | GameKind>('Semua');
+  const [scoreSaveError, setScoreSaveError] = useState<string | null>(null);
+  const savedQuizId = useRef<string | null>(null);
+  const [marathon, setMarathon] = useState<MarathonState | null>(null);
+  const savedMarathonId = useRef<string | null>(null);
+  const marathonUsedRef = useRef<Set<string>>(new Set());
+  const marathonFeedbackTimeoutRef = useRef<number | null>(null);
+
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      try {
+        const saved = localStorage.getItem('ingco_profile');
+        if (saved) { const v = JSON.parse(saved); if (v?.name) { setPlayerName(String(v.name)); setPlayerOutlet(String(v.outlet ?? '')); setProfileId('local'); } }
+        if (!cancelled) setProfileError('Nama belum bisa dimuat. Coba muat ulang halaman.');
+      } finally { if (!cancelled) setProfileLoading(false); }
+      try {
+        const loaded = await fetchAllScores();
+        if (cancelled) return;
+        cachedScoresRef.current = loaded; setScores(loaded); setScoresOffline(false); setScoresError(null);
+      } catch { if (!cancelled) { setScoresError('Gagal memuat papan skor, cek internet lalu buka lagi.'); if (cachedScoresRef.current.length > 0) setScoresOffline(true); } }
+    })();
+    return () => { cancelled = true; };
+  }, []);
+
+  const reloadScores = async () => {
+    setScoresLoading(true); setScoresError(null); setScoresOffline(false);
+    try { const loaded = await fetchAllScores(); cachedScoresRef.current = loaded; setScores(loaded); }
+    catch { setScoresError('Gagal memuat papan skor, cek internet lalu buka lagi.'); if (cachedScoresRef.current.length > 0) { setScores(cachedScoresRef.current); setScoresOffline(true); } }
+    finally { setScoresLoading(false); }
+  };
+
+  useEffect(() => {
+    if (!quiz || quiz.index < quiz.questions.length || !playerName || !playerOutlet) return;
+    if (savedQuizId.current === quiz.id) return;
+    savedQuizId.current = quiz.id; setScoreSaveError(null);
+    const value = { name: playerName, outlet: playerOutlet, date: localDateString(), game: gameCopy[quiz.kind].title, score: quiz.score, total: quiz.questions.length, timestamp: new Date().toISOString() };
+    callRecords("records.create", { collection: 'ingco_scores', value, idempotency_key: `score-${quiz.id}` }).then(() => reloadScores()).catch((e) => setScoreSaveError(e instanceof Error ? e.message : 'Skor belum tersimpan.'));
+  }, [quiz, playerName, playerOutlet]);
+
+  useEffect(() => {
+    if (!marathon || marathon.phase !== 'finished' || !playerName || !playerOutlet) return;
+    if (savedMarathonId.current === marathon.id) return;
+    savedMarathonId.current = marathon.id;
+    const value = { name: playerName, outlet: playerOutlet, date: localDateString(), game: 'Final Tes Marathon', score: marathon.points, total: marathon.answered, benar: marathon.correct, salah: marathon.wrong, dijawab: marathon.answered, poin: marathon.points, timestamp: new Date().toISOString() };
+    callRecords("records.create", { collection: 'ingco_scores', value, idempotency_key: `marathon-${marathon.id}` }).then(() => reloadScores()).catch((e) => setMarathon((prev) => (prev ? { ...prev, saveError: e instanceof Error ? e.message : 'Skor belum tersimpan.' } : prev)));
+  }, [marathon, playerName, playerOutlet]);
+
+  useEffect(() => {
+    if (!marathon || marathon.phase !== 'playing') return;
+    const t = setInterval(() => { setMarathon((prev) => { if (!prev || prev.phase !== 'playing') return prev; const remaining = Math.max(0, prev.endAt - Date.now()); if (remaining === 0) return { ...prev, remaining: 0, phase: 'finished' }; return { ...prev, remaining }; }); }, 31);
+    return () => clearInterval(t);
+  }, [marathon?.phase, marathon?.id]);
+
+  const submitLogin = async () => {
+    const name = loginName.trim(); const outlet = loginOutlet.trim();
+    if (name.length < 2) { setLoginError('Tulis nama minimal 2 karakter.'); return; }
+    if (outlet.length < 2) { setLoginError('Tulis outlet minimal 2 karakter.'); return; }
+    setLoginError(null); setLoginBusy(true);
+    try { localStorage.setItem('ingco_profile', JSON.stringify({ name, outlet })); setPlayerName(name); setPlayerOutlet(outlet); setProfileId('local'); setLoginName(''); setLoginOutlet(''); }
+    catch (e) { setLoginError(e instanceof Error ? e.message : 'Nama belum tersimpan. Coba lagi.'); }
+    finally { setLoginBusy(false); }
+  };
+  const changeName = async () => { localStorage.removeItem('ingco_profile'); setPlayerName(null); setPlayerOutlet(null); setProfileId(null); setLoginName(''); setLoginOutlet(''); setLoginError(null); setShowScores(false); };
+  const closeGame = () => { setGame(null); setQuiz(null); setMarathon(null); };
+  const closeMarathon = () => { if (marathonFeedbackTimeoutRef.current !== null) { window.clearTimeout(marathonFeedbackTimeoutRef.current); marathonFeedbackTimeoutRef.current = null; } setMarathon(null); setGame(null); };
+  const startMarathon = () => {
+    if (marathonFeedbackTimeoutRef.current !== null) { window.clearTimeout(marathonFeedbackTimeoutRef.current); marathonFeedbackTimeoutRef.current = null; }
+    marathonUsedRef.current = new Set(); const first = buildMarathonQuestion(marathonUsedRef.current); if (!first) return;
+    setMarathon({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, endAt: Date.now() + 7 * 60 * 1000, remaining: 7 * 60 * 1000, current: first, selected: null, answered: 0, correct: 0, wrong: 0, points: 0, phase: 'playing', saveError: null });
+  };
+  const answerMarathon = (option: string) => {
+    if (!marathon || marathon.phase !== 'playing' || marathon.selected !== null) return;
+    const isCorrect = option === marathon.current.correct;
+    setMarathon({ ...marathon, selected: option, answered: marathon.answered + 1, correct: isCorrect ? marathon.correct + 1 : marathon.correct, wrong: isCorrect ? marathon.wrong : marathon.wrong + 1, points: marathon.points + (isCorrect ? 4 : -2) });
+    if (marathonFeedbackTimeoutRef.current !== null) window.clearTimeout(marathonFeedbackTimeoutRef.current);
+    marathonFeedbackTimeoutRef.current = window.setTimeout(() => { marathonFeedbackTimeoutRef.current = null; setMarathon((prev) => { if (!prev || prev.phase !== 'playing' || prev.selected === null) return prev; const next = buildMarathonQuestion(marathonUsedRef.current); if (!next) return { ...prev, phase: 'finished' }; return { ...prev, current: next, selected: null }; }); }, 900);
+  };
+  const finishMarathonNow = () => { if (!marathon || marathon.phase !== 'playing') return; if (marathonFeedbackTimeoutRef.current !== null) { window.clearTimeout(marathonFeedbackTimeoutRef.current); marathonFeedbackTimeoutRef.current = null; } setMarathon({ ...marathon, phase: 'finished' }); };
+  useEffect(() => () => { if (marathonFeedbackTimeoutRef.current !== null) { window.clearTimeout(marathonFeedbackTimeoutRef.current); marathonFeedbackTimeoutRef.current = null; } }, []);
+  const startQuiz = (kind: GameKind) => { setQuiz({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, kind, questions: buildQuestions(kind), index: 0, selected: null, score: 0 }); };
+  const chooseAnswer = (option: string) => { if (!quiz || quiz.selected !== null) return; const correct = quiz.questions[quiz.index]?.correct; setQuiz({ ...quiz, selected: option, score: option === correct ? quiz.score + 1 : quiz.score }); };
+  const nextQuestion = () => { if (!quiz) return; setQuiz({ ...quiz, index: quiz.index + 1, selected: null }); };
+  const [query, setQuery] = useState('');
+  const [index, setIndex] = useState(0);
+  const [thumb, setThumb] = useState(0);
+  const [detail, setDetail] = useState<Product | null>(null);
+  const stage = stages.find((s) => s.id === stageId)!;
+  const allProducts = productsByStage[stageId];
+  const filtered = useMemo(() => { const q = query.trim().toLowerCase(); if (!q) return allProducts; return allProducts.filter((p) => p.code.toLowerCase().includes(q) || p.name.toLowerCase().includes(q) || p.variant.toLowerCase().includes(q)); }, [allProducts, query]);
+  const safeIndex = Math.min(index, Math.max(0, filtered.length - 1));
+  const product = filtered[safeIndex] ?? allProducts[0];
+  const pad = String(product.number).padStart(2, '0');
+  const chooseStage = (id: StageId) => { if (id !== 2) return; setStageId(id); setIndex(0); setThumb(0); setQuery(''); };
+  const goTo = (next: number) => { setIndex(next); setThumb(0); };
+  const filteredScores = useMemo(() => scores.filter((s) => s.date === scoreDate && (scoreFilter === 'Semua' || gameCopy[scoreFilter].title === s.game)).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)), [scores, scoreDate, scoreFilter]);
+  const topToday = useMemo(() => filteredScores[0] ?? null, [filteredScores]);
+  const myScores = useMemo(() => scores.filter((s) => s.date === scoreDate && playerName !== null && s.name === playerName).sort((a, b) => b.score - a.score), [scores, scoreDate, playerName]);
+  const isLoggedIn = playerName !== null && playerOutlet !== null;
+
+  return (
+    <div data-safe-area-inset-root style={{ boxSizing: 'border-box', paddingTop: 'var(--safe-area-inset-top)' }}
+    className="min-h-dvh w-full overflow-x-clip bg-[#D3DCE6]">
+      {profileLoading ? (
+        <div
+    className="flex min-h-[calc(100dvh-var(--safe-area-inset-top))] w-full items-center justify-center bg-[#111111] px-4">
+<p
+    className="text-center text-lg font-black text-[#FFCC00]">Memuat katalog…</p>
+</div>
+      ) : !isLoggedIn ? (
+        <div
+    className="flex min-h-[calc(100dvh-var(--safe-area-inset-top))] w-full items-center justify-center bg-[#111111] px-4 py-10">
+<main
+    className="w-full max-w-[520px] rounded-[24px] bg-[#FFCC00] px-5 py-8 text-center text-black sm:px-8">
+<h1
+    className="text-[clamp(1.75rem,6.2vw,3.2rem)] font-black leading-[0.95]">INGCO TEKNIKA<br />INDONESIA</h1>
+<p
+    className="mt-4 text-[clamp(0.95rem,3.1vw,1.4rem)] font-black">KATALOG 80 HOT ITEM</p>
+            {profileError && <p
+    className="mt-4 rounded-xl bg-black/10 px-3 py-2 text-sm font-bold" role="status">{profileError}</p>}
+            <label
+    className="mt-6 block text-left text-sm font-black" htmlFor="nama-pemain">Nama</label>
+<input id="nama-pemain"
+    value={loginName}
+    onChange={(e) => setLoginName(e.target.value)}
+    onKeyDown={(e) => { if (e.key === 'Enter') submitLogin(); }}
+    placeholder="Tulis nama kamu..."
+    className="mt-2 h-14 w-full rounded-full bg-white px-5 text-base font-bold text-black outline-none" />
+<label
+    className="mt-4 block text-left text-sm font-black" htmlFor="outlet-pemain">Outlet</label>
+<input id="outlet-pemain"
+    value={loginOutlet}
+    onChange={(e) => setLoginOutlet(e.target.value)}
+    onKeyDown={(e) => { if (e.key === 'Enter') submitLogin(); }}
+    placeholder="Tulis nama outlet / toko kamu..."
+    className="mt-2 h-14 w-full rounded-full bg-white px-5 text-base font-bold text-black outline-none" />
+            {loginError && <p
+    className="mt-3 text-sm font-black" role="alert">{loginError}</p>}
+            <button
+    type="button"
+    onClick={submitLogin}
+    disabled={loginBusy || loginName.trim().length < 2 || loginOutlet.trim().length < 2}
+    className="mt-4 h-14 w-full rounded-full bg-black text-lg font-black text-[#FFCC00] disabled:opacity-50">MASUK</button>
+<p
+    className="mt-4 text-xs font-bold text-black/70">Nama dan outlet dipakai untuk Papan Skor.</p>
+</main>
+</div>
+      ) : (
+      <>
+<main
+    className="mx-auto flex min-h-[calc(100dvh-var(--safe-area-inset-top))] w-full max-w-[720px] flex-col bg-[#111111]">
+<header
+    className="w-full bg-[#FFCC00] px-4 pb-6 pt-6 text-center text-black">
+<h1
+    className="mx-auto w-full max-w-[560px] text-[clamp(1.75rem,6.2vw,3.55rem)] font-black leading-[0.95]">INGCO TEKNIKA<br />INDONESIA</h1>
+<p
+    className="mx-auto mt-4 w-full max-w-[520px] text-[clamp(0.95rem,3.1vw,1.55rem)] font-black">KATALOG 80 HOT ITEM — DIBAGI 3 TAHAP BIAR GAMPANG DIINGAT</p>
+</header>
+<div
+    className="flex w-full flex-wrap items-center justify-between gap-2 bg-[#111111] px-3 pt-3 sm:px-5">
+<div
+    className="min-w-0 flex-1">
+<p
+    className="text-[clamp(0.95rem,3.2vw,1.2rem)] font-black text-[#FFCC00]">Halo, {playerName}</p>
+<p
+    className="mt-0.5 text-xs font-bold text-white/70">Outlet: {playerOutlet}</p>
+</div>
+<button
+    type="button"
+    onClick={changeName}
+    className="h-9 shrink-0 rounded-full bg-white/15 px-4 text-xs font-black text-white">Ganti Nama / Outlet</button>
+</div>
+<div
+    className="flex flex-1 flex-col bg-[#111111] px-3 pb-12 pt-4 sm:px-5">
+<div
+    className="grid w-full grid-cols-3 gap-2" role="group"
+    aria-label="Pilih tahap katalog">
+            {stages.map((s) => { const active = s.id === stageId; const locked = s.id !== 2; return (<button key={s.id}
+    type="button"
+    onClick={locked ? undefined : () => chooseStage(s.id)}
+    disabled={locked}
+    className={`flex min-h-[68px] flex-col items-center justify-center rounded-[13px] bg-[#FFCC00] px-2 py-2.5 text-black ${locked ? 'cursor-not-allowed opacity-60' : ''} ${active ? 'shadow-[0_0_0_3px_#FFFFFF]' : ''}`}>
+<span
+    className="flex items-center gap-1">{locked ? <Lock
+    className="h-3.5 w-3.5" /> : <BookOpen
+    className={`h-3.5 w-3.5 fill-current ${s.book}`} />}</span>
+<span
+    className="mt-1 text-[clamp(0.78rem,2.8vw,1.05rem)] font-black">{s.label}</span>
+<span
+    className="mt-0.5 text-[clamp(0.6rem,2.1vw,0.78rem)] font-black">{locked ? 'TERKUNCI' : s.subtitle}</span>
+</button>); })}
+          </div>
+<div
+    className="mt-3 flex w-full items-center gap-2.5 rounded-full bg-[#FFCC00] px-3 py-3 text-black">
+<BookOpen
+    className="h-5 w-5 shrink-0 fill-current text-[#1FA84F]" />
+<p
+    className="min-w-0 flex-1 text-[clamp(0.76rem,2.65vw,1.02rem)] font-black">Kamu lagi di {stage.label} — {stage.subtitle}. Fokus sini dulu.</p>
+</div>
+<section
+    aria-label="Menu game"
+    className="mt-3 w-full rounded-[20px] border-[3px] border-[#FFCC00] bg-[#111111] p-3 sm:p-4">
+<div
+    className="flex items-center justify-between gap-2">
+<h2
+    className="text-[clamp(1rem,3.6vw,1.55rem)] font-black text-[#FFCC00]">MENU GAME — Biar Cepat Diingat</h2>
+<Sparkles
+    className="h-5 w-5 text-[#FFCC00]" />
+</div>
+<div
+    className="mt-4 grid w-full grid-cols-3 gap-2 sm:gap-3">{games.map((item) => (<button key={item.kind}
+    type="button"
+    onClick={() => setGame(item.kind)}
+    className="flex min-h-[92px] flex-col items-center justify-center rounded-[20px] bg-[#FFCC00] px-1 py-4 text-black">{item.lines.map((line) => (<span key={line}
+    className="block w-full text-[clamp(0.78rem,2.8vw,1.15rem)] font-black">{line}</span>))}</button>))}</div>
+<button
+    type="button"
+    onClick={() => setGame('marathon')}
+    className="mt-2 flex min-h-[76px] w-full flex-col items-center justify-center gap-1 rounded-[20px] bg-[#FFCC00] px-3 py-3 text-black">
+<span
+    className="text-[clamp(0.95rem,3.4vw,1.25rem)] font-black">FINAL TES MARATHON</span>
+<span
+    className="text-[clamp(0.72rem,2.5vw,0.9rem)] font-black">7 Menit • Soal Jalan Terus</span>
+</button>
+<JuaraFinalTes />
+<button
+    type="button"
+    onClick={() => { setScoreDate(localDateString()); setShowScores(true); }}
+    className="mt-2 flex min-h-[52px] w-full items-center justify-center gap-2 rounded-[20px] bg-[#FFCC00] px-3 py-3 text-black">
+<Trophy
+    className="h-5 w-5" />
+<span
+    className="text-[clamp(0.85rem,3vw,1.1rem)] font-black">PAPAN SKOR</span>
+</button>
+</section>
+<section
+    aria-label="Katalog produk"
+    className="mt-5 w-full">
+<label
+    className="flex w-full items-center gap-2.5 rounded-full bg-white px-4 py-3.5 text-black">
+<Search
+    className="h-5 w-5 text-black/60" />
+<input
+    value={query}
+    onChange={(e) => { setQuery(e.target.value); setIndex(0); }}
+    placeholder="Cari kode / nama produk di tahap ini..."
+    className="min-w-0 flex-1 bg-transparent text-[clamp(0.88rem,3.2vw,1.05rem)] font-bold outline-none" />{query && (<button
+    type="button"
+    onClick={() => { setQuery(''); setIndex(0); }}
+    className="grid h-7 w-7 place-items-center rounded-full bg-black/10 font-black">×</button>)}</label>
+<div
+    className="mt-5 px-1 text-[#FFCC00]">
+<p
+    className="text-[clamp(0.72rem,2.5vw,0.9rem)] font-bold">{stage.label} • {stage.totalLabel} • Menampilkan {filtered.length ? safeIndex + 1 : 0} / {allProducts.length}</p>
+<p
+    className="mt-1 text-[clamp(1.55rem,6vw,2.6rem)] font-black">{pad} • {product.code}</p>
+</div>
+            {filtered.length === 0 ? (<div
+    className="mt-4 rounded-[24px] bg-white/10 p-6 text-center">
+<p
+    className="font-black text-white">Tidak ada produk yang cocok.</p>
+<button
+    type="button"
+    onClick={() => { setQuery(''); setIndex(0); }}
+    className="mt-4 h-11 rounded-full bg-[#FFCC00] px-6 font-black text-black">TAMPILKAN SEMUA</button>
+</div>) : (
+              <article
+    onClick={() => { if (stageId === 2) setDetail(product); }}
+    className="mt-4 w-full overflow-hidden rounded-[24px] bg-[#FFCC00] text-black shadow-xl cursor-pointer">
+<div
+    className="flex items-center justify-between border-b-2 border-black px-4 py-3">
+<span
+    className="text-[clamp(1.05rem,3.8vw,1.5rem)] font-black">INGCO.</span>
+<span
+    className="text-[clamp(1.05rem,3.8vw,1.5rem)] font-black">{pad}</span>
+</div>
+<div
+    className="px-3 pt-3">
+<div
+    className="w-full overflow-hidden rounded-[18px] bg-white p-2">
+<div
+    className="aspect-[16/10] w-full">
+<ProductArt view={thumb} kind={product.kind} code={product.code} />
+</div>
+</div>
+</div>
+<div
+    className="px-4 pb-4 pt-4">
+<h3
+    className="text-[clamp(1.55rem,6.2vw,2.55rem)] font-black">{product.code}</h3>
+<p
+    className="mt-2 text-[clamp(1.02rem,3.8vw,1.45rem)] font-black">{product.name}</p>
+<p
+    className="mt-1 text-[clamp(0.95rem,3.5vw,1.3rem)] font-black">{product.variant}</p>
+<p
+    className="mt-3 text-[clamp(0.72rem,2.6vw,0.9rem)] font-bold">SPEK: {product.spec}</p>
+</div>
+</article>
+            )}
+            {filtered.length > 0 && (<div
+    className="mt-4 grid grid-cols-2 gap-2.5">
+<button
+    type="button"
+    onClick={() => goTo(Math.max(0, safeIndex - 1))}
+    disabled={safeIndex === 0}
+    className="flex h-12 items-center justify-center gap-1 rounded-full bg-[#FFCC00] px-3 font-black text-black disabled:opacity-40">
+<ChevronLeft
+    className="h-5 w-5" />Sebelumnya</button>
+<button
+    type="button"
+    onClick={() => goTo(Math.min(filtered.length - 1, safeIndex + 1))}
+    disabled={safeIndex >= filtered.length - 1}
+    className="flex h-12 items-center justify-center gap-1 rounded-full bg-[#FFCC00] px-3 font-black text-black disabled:opacity-40">Berikutnya<ChevronRight
+    className="h-5 w-5" />
+</button>
+</div>)}
+          </section>
+</div>
+</main>
+</>
+      )}
+
+      {detail && stageId === 2 && (
+        <div
+    className="fixed inset-0 z-50 overflow-y-auto bg-black/75 px-3 pb-5 pt-4" role="dialog" aria-modal="true">
+<div
+    className="flex min-h-full items-center justify-center">
+<div
+    className="w-full max-w-[390px] overflow-hidden rounded-[24px] bg-[#FFCC00] text-black">
+<div
+    className="flex items-center justify-between border-b-2 border-black px-4 py-3">
+<h2
+    className="text-xl font-black">{detail.code}</h2>
+<button
+    type="button"
+    onClick={() => setDetail(null)}
+    className="grid h-9 w-9 place-items-center rounded-full bg-black text-[#FFCC00]">
+<X size={18} />
+</button>
+</div>
+<div
+    className="px-3 pt-3">
+<div
+    className="w-full overflow-hidden rounded-[18px] bg-white p-2">
+<div
+    className="aspect-[16/10] w-full">
+<ProductArt view={thumb} kind={detail.kind} code={detail.code} />
+</div>
+</div>
+</div>
+<div
+    className="px-4 pb-4 pt-4">
+<p
+    className="text-[clamp(1.02rem,3.8vw,1.45rem)] font-black">{detail.name}</p>
+<p
+    className="mt-1 font-black">{detail.variant}</p>
+<p
+    className="mt-3 text-xs font-bold">SPEK: {detail.spec}</p>
+<div
+    className="mt-4 rounded-[16px] bg-black p-4 text-white">
+<h3
+    className="font-black text-[#FFCC00]">KEGUNAAN</h3>
+<p
+    className="mt-2 text-sm font-bold">{kegunaanTahap2[detail.code]}</p>
+</div>
+<button
+    type="button"
+    onClick={() => setDetail(null)}
+    className="mt-4 h-11 w-full rounded-full bg-black font-black text-[#FFCC00]">TUTUP</button>
+</div>
+</div>
+</div>
+</div>
+      )}
+
+      {marathon && game === 'marathon' && (
+        <div
+    className="fixed inset-0 z-50 overflow-y-auto bg-black/75 px-3 pb-5 pt-4" role="dialog" aria-modal="true">
+<div
+    className="flex min-h-full items-center justify-center">
+<div
+    className="w-full max-w-md overflow-hidden rounded-3xl bg-[#111] text-white">
+<div
+    className="flex items-center justify-between bg-[#FFCC00] p-3 text-black">
+<h2
+    className="text-xl font-black">Final Tes Marathon</h2>
+<button
+    type="button"
+    onClick={closeMarathon}
+    className="grid h-9 w-9 place-items-center rounded-full bg-black text-[#FFCC00]">
+<X size={18} />
+</button>
+</div>
+          {marathon.phase === 'finished' ? (<div
+    className="p-4 text-center">
+<h3
+    className="text-2xl font-black text-[#FFCC00]">HASIL FINAL TES MARATHON</h3>
+<div
+    className="mt-4 grid grid-cols-2 gap-2 text-left">
+<div
+    className="rounded-2xl bg-white/10 p-3">
+<p
+    className="text-xs font-black text-white/70">Dijawab</p>
+<p
+    className="mt-1 text-2xl font-black">{marathon.answered}</p>
+</div>
+<div
+    className="rounded-2xl bg-white/10 p-3">
+<p
+    className="text-xs font-black text-white/70">Benar</p>
+<p
+    className="mt-1 text-2xl font-black text-[#1FA84F]">{marathon.correct}</p>
+</div>
+<div
+    className="rounded-2xl bg-white/10 p-3">
+<p
+    className="text-xs font-black text-white/70">Salah</p>
+<p
+    className="mt-1 text-2xl font-black text-[#D33A2C]">{marathon.wrong}</p>
+</div>
+<div
+    className="rounded-2xl bg-white/10 p-3">
+<p
+    className="text-xs font-black text-white/70">Poin</p>
+<p
+    className="mt-1 text-2xl font-black text-[#FFCC00]">{marathon.points}</p>
+</div>
+</div>{marathon.saveError && <p
+    className="mt-3 text-sm font-bold text-[#FFCC00]">Skor belum tersimpan: {marathon.saveError}</p>}<button
+    type="button"
+    onClick={startMarathon}
+    className="mt-5 h-12 w-full rounded-full bg-[#FFCC00] font-black text-black">MAIN LAGI</button>
+<button
+    type="button"
+    onClick={closeMarathon}
+    className="mt-2 h-12 w-full rounded-full bg-white/15 font-black text-white">KELUAR</button>
+</div>) : (
+            <div>
+<div
+    className="bg-black px-4 py-3 text-center">
+<p
+    className="text-xs font-black text-white/80">SISA WAKTU • TIMER JALAN TERUS</p>
+<p
+    className="mt-1 text-[clamp(2rem,9vw,3rem)] font-black text-[#FFCC00]">{formatMarathonTime(marathon.remaining)}</p>
+<p
+    className="mt-2 text-xs font-black">Soal ke-{marathon.answered + 1} • Dijawab {marathon.answered} • Benar {marathon.correct} • Salah {marathon.wrong} • Poin {marathon.points}</p>
+</div>
+<div
+    className="p-4">
+<p
+    className="text-center text-xs font-black text-[#FFCC00]">{marathon.current.type === 'foto-kode' ? 'Foto → Kode' : marathon.current.type === 'nama-kode' ? 'Nama → Kode' : marathon.current.type === 'kode-nama' ? 'Kode → Nama' : 'Benar / Salah Spek'}</p>
+            {marathon.current.type === 'foto-kode' && (<div
+    className="mt-3">
+<div
+    className="w-full overflow-hidden rounded-2xl bg-white p-2">
+<div
+    className="aspect-[16/10] w-full">
+<ProductArt view={0} kind={marathon.current.product.kind} code={marathon.current.product.code} />
+</div>
+</div>
+<p
+    className="mt-3 text-center text-lg font-black">Foto di atas punya kode apa?</p>
+</div>)}
+            {marathon.current.type === 'nama-kode' && (<div
+    className="mt-3 rounded-2xl bg-white p-4 text-center text-black">
+<p
+    className="text-xl font-black">{marathon.current.product.name}</p>
+<p
+    className="mt-3 text-lg font-black">Produk di atas punya kode apa?</p>
+</div>)}
+            {marathon.current.type === 'kode-nama' && (<div
+    className="mt-3 text-center">
+<span
+    className="inline-block rounded-full bg-black px-5 py-2.5 text-xl font-black text-[#FFCC00]">{marathon.current.product.code}</span>
+<p
+    className="mt-3 text-lg font-black">Produk dengan kode di atas namanya apa?</p>
+</div>)}
+            {marathon.current.type === 'spek' && (<div
+    className="mt-3 rounded-2xl bg-white p-4 text-center text-black">
+<p
+    className="text-xl font-black">{marathon.current.statement}</p>
+<p
+    className="mt-3 text-lg font-black">Pernyataan ini Benar atau Salah?</p>
+</div>)}
+            <div
+    className="mt-4 grid gap-2">{marathon.current.options.map((option, i) => { const answered = marathon.selected !== null; const isCorrectOption = option === marathon.current.correct; const isSelected = option === marathon.selected; const cls = answered && isCorrectOption ? 'bg-[#1FA84F] text-white' : answered && isSelected ? 'bg-[#D33A2C] text-white' : answered ? 'bg-white/60 text-black' : 'bg-white text-black'; const label = marathon.current.type === 'spek' ? (option === 'BENAR' ? '✓ BENAR' : '✕ SALAH') : `${'ABCD'[i]}. ${option}`; const spekCls = marathon.current.type === 'spek' ? (option === 'BENAR' ? 'bg-[#1FA84F] text-white' : 'bg-[#D33A2C] text-white') : cls; return (<button key={option}
+    type="button"
+    onClick={() => answerMarathon(option)}
+    disabled={answered}
+    className={`min-h-12 w-full rounded-full px-4 py-3 text-left font-black ${marathon.current.type === 'spek' && !answered ? spekCls : cls}`}>{label}</button>); })}</div>
+            {marathon.selected !== null && (<div
+    className={`mt-4 rounded-2xl p-4 text-center ${marathon.selected === marathon.current.correct ? 'bg-[#1FA84F]' : 'bg-[#D33A2C]'}`}>
+<p
+    className="text-lg font-black">{marathon.selected === marathon.current.correct ? 'BENAR!' : 'SALAH'}</p>
+<p
+    className="mt-1 text-sm font-bold">{marathon.current.type === 'spek' ? `Pernyataan yang benar: ${marathon.current.correctStatement}` : marathon.current.type === 'kode-nama' ? `Nama yang benar: ${marathon.current.correct}` : `Kode yang benar: ${marathon.current.correct}`}</p>
+</div>)}
+            <button
+    type="button"
+    onClick={finishMarathonNow}
+    className="mt-4 h-11 w-full rounded-full bg-white/15 text-sm font-black text-white">Selesaikan Sekarang ({marathon.answered} terjawab)</button>
+</div>
+</div>
+          )}
+        </div>
+</div>
+</div>
+      )}
+
+      {quiz && (
+        <div
+    className="fixed inset-0 z-50 overflow-y-auto bg-black/75 px-3 pb-5 pt-4">
+<div
+    className="flex min-h-full items-center justify-center">
+<div
+    className="w-full max-w-md overflow-hidden rounded-3xl bg-[#111] text-white">
+<div
+    className="flex items-center justify-between bg-[#FFCC00] p-3 text-black">
+<h2
+    className="text-xl font-black">{gameCopy[quiz.kind].title}</h2>
+<button
+    onClick={closeGame}
+    className="grid h-9 w-9 place-items-center rounded-full bg-black text-[#FFCC00]">
+<X size={18} />
+</button>
+</div>
+<div
+    className="p-4">
+          {quiz.index >= quiz.questions.length ? (<div
+    className="text-center">
+<p
+    className="mt-3 text-3xl font-black">Skor: {quiz.score} / 27</p>
+<p
+    className={`mt-3 inline-block rounded-full px-5 py-2 text-xl font-black ${quiz.score >= 25 ? 'bg-[#1FA84F] text-white' : 'bg-[#D33A2C] text-white'}`}>{quiz.score >= 25 ? 'LULUS ✅' : 'BELUM LULUS ❌'}</p>
+<p
+    className="mt-2 text-sm font-bold text-white/70">Minimal 25 benar dari 27 soal untuk LULUS</p>{scoreSaveError && <p
+    className="mt-2 text-sm font-bold text-[#FFCC00]">Skor belum tersimpan: {scoreSaveError}</p>}<button
+    onClick={() => startQuiz(quiz.kind)}
+    className="mt-5 h-12 w-full rounded-full bg-[#FFCC00] font-black">MAIN LAGI</button>
+<button
+    onClick={closeGame}
+    className="mt-2 h-12 w-full rounded-full bg-white/15 font-black text-white">KELUAR</button>
+</div>) : (() => { const q = quiz.questions[quiz.index]; const answered = quiz.selected !== null; const isCorrect = answered && quiz.selected === q.correct; return (<div>
+<div
+    className="flex items-center justify-between gap-2">
+<p
+    className="text-sm font-black text-[#FFCC00]">Soal {quiz.index + 1} dari 27</p>
+<p
+    className="text-sm font-black">Skor: {quiz.score} / 27</p>
+</div>{quiz.kind === 'kode' && (<div
+    className="mt-3">
+<div
+    className="w-full overflow-hidden rounded-2xl bg-white p-2">
+<div
+    className="aspect-[16/10] w-full">
+<ProductArt view={0} kind={q.product.kind} code={q.product.code} />
+</div>
+</div>
+<p
+    className="mt-2 text-center text-sm font-bold">Apa kodenya?</p>
+</div>)}{quiz.kind === 'gambar' && (<div
+    className="mt-3">
+<div
+    className="w-full overflow-hidden rounded-2xl bg-white p-2">
+<div
+    className="aspect-[16/10] w-full">
+<ProductArt view={0} kind={q.product.kind} code={q.product.code} />
+</div>
+</div>
+<p
+    className="mt-3 text-center text-lg font-black">Produk apa ini?</p>
+</div>)}{quiz.kind === 'fungsi' && (<div
+    className="mt-3">
+<div
+    className="rounded-2xl bg-white p-4 text-black">
+<p
+    className="text-sm font-bold">{kegunaanTahap2[q.product.code]}</p>
+</div>
+<p
+    className="mt-3 text-center text-lg font-black">Produk apa yang punya kegunaan ini?</p>
+</div>)}<div
+    className="mt-4 grid gap-2">{q.options.map((option) => { const cls = answered && option === q.correct ? 'bg-[#1FA84F] text-white' : answered && option === quiz.selected ? 'bg-[#D33A2C] text-white' : answered ? 'bg-white/60 text-black' : 'bg-white text-black'; return (<button key={option}
+    onClick={() => chooseAnswer(option)}
+    disabled={answered}
+    className={`min-h-12 w-full rounded-full px-4 py-3 text-left font-black ${cls}`}>{option}</button>); })}</div>{answered && (<div
+    className={`mt-4 rounded-2xl p-4 text-center ${isCorrect ? 'bg-[#1FA84F]' : 'bg-[#D33A2C]'}`}>
+<p
+    className="text-lg font-black">{isCorrect ? 'BENAR!' : 'SALAH'}</p>
+<p
+    className="mt-1 text-sm font-bold">Jawaban: {q.product.code}</p>
+</div>)}{answered && (<button
+    onClick={nextQuestion}
+    className="mt-4 h-12 w-full rounded-full bg-[#FFCC00] font-black text-black">{quiz.index === quiz.questions.length - 1 ? 'LIHAT HASIL' : 'LANJUT'}</button>)}</div>); })()}
+        </div>
+</div>
+</div>
+</div>
+      )}
+
+      {showScores && (
+        <div
+    className="fixed inset-0 z-50 overflow-y-auto bg-black/75 px-3 pb-5 pt-4" role="dialog" aria-modal="true"
+    aria-label="Papan Skor">
+<div
+    className="flex min-h-full items-center justify-center">
+<div
+    className="w-full max-w-md overflow-hidden rounded-3xl bg-[#111] text-white">
+<div
+    className="flex items-center justify-between bg-[#FFCC00] p-3 text-black">
+<h2
+    className="flex items-center gap-2 text-xl font-black">
+<Trophy
+    className="h-5 w-5" />PAPAN SKOR</h2>
+<button
+    type="button"
+    onClick={() => setShowScores(false)}
+    className="grid h-9 w-9 place-items-center rounded-full bg-black text-[#FFCC00]">
+<X size={18} />
+</button>
+</div>
+<div
+    className="p-4">
+<label
+    className="block text-sm font-black text-[#FFCC00]" htmlFor="tanggal-skor">Pilih tanggal</label>
+<input id="tanggal-skor"
+    type="date"
+    value={scoreDate}
+    onChange={(e) => setScoreDate(e.target.value || localDateString())}
+    className="mt-2 h-12 w-full rounded-full bg-white px-4 font-black text-black" />
+<p
+    className="mt-2 text-xs font-bold text-white/70">Skor dari semua HP terkumpul di sini.</p>
+<p
+    className="mt-3 text-sm font-black">Skor tanggal: {scoreDate}</p>
+<div
+    className="mt-3 flex flex-wrap gap-2">{(['Semua', 'kode', 'gambar', 'fungsi'] as const).map((f) => (<button key={f}
+    type="button"
+    onClick={() => setScoreFilter(f)}
+    className={`h-10 rounded-full px-4 text-sm font-black ${scoreFilter === f ? 'bg-[#FFCC00] text-black' : 'bg-white/15 text-white'}`}>{f === 'Semua' ? 'Semua' : gameCopy[f].title}</button>))}</div>
+            {/* === BAGIAN YANG SUDAH DIPERBAIKI - TERATAS HARI INI === */}
+            {topToday ? (
+              <div
+    className="mt-3 rounded-2xl bg-[#FFCC00] p-4 text-black">
+<p
+    className="text-xs font-black tracking-wide">TERATAS HARI INI • {scoreDate}</p>
+<p
+    className="mt-1 text-lg font-black leading-tight">{topToday.name}</p>
+<p
+    className="mt-0.5 text-sm font-bold">{topToday.outlet} • {topToday.game}</p>
+                {topToday.game === 'Final Tes Marathon' && topToday.benar != null ? (
+                  <p
+    className="mt-1 text-xl font-black">Benar {topToday.benar} • Salah {topToday.salah ?? 0} • Poin {topToday.poin ?? topToday.score}</p>
+                ) : (
+                  <>
+<p
+    className="mt-1 text-xl font-black">Skor {topToday.score} / {topToday.total}</p>
+<p
+    className="mt-1 text-sm font-black">{topToday.score >= 25 ? 'LULUS ✅' : 'BELUM LULUS ❌'}</p>
+</>
+                )}
+              </div>
+            ) : (
+              <div
+    className="mt-3 rounded-2xl bg-white/10 p-4 text-center">
+<p
+    className="text-sm font-black text-white/80">Belum ada yang teratas hari ini.</p>
+</div>
+            )}
+            <button
+    type="button"
+    onClick={reloadScores}
+    disabled={scoresLoading}
+    className="mt-3 h-10 w-full rounded-full bg-white/15 text-sm font-black text-white disabled:opacity-50">MUAT ULANG SKOR</button>
+            {scoresError && <p
+    className="mt-3 text-sm font-bold text-[#FFCC00]">{scoresError}</p>}
+            {scoresOffline && <p
+    className="mt-2 rounded-xl bg-white/10 px-3 py-2 text-sm font-bold text-white">Skor di perangkat ini (offline)</p>}
+            {scoresLoading ? <p
+    className="mt-4 text-center text-sm font-bold text-white/70">Memuat skor…</p> : filteredScores.length === 0 ? (<p
+    className="mt-4 rounded-2xl bg-white/10 p-4 text-center font-black">Belum ada skor di tanggal ini.</p>) : (
+              <div
+    className="mt-4 overflow-hidden rounded-2xl bg-white text-black">
+<div
+    className="grid grid-cols-[1.1fr_0.9fr_1fr_0.6fr_0.8fr] gap-1 bg-black px-2 py-2 text-[10px] font-black text-[#FFCC00]">
+<span>Nama</span>
+<span>Outlet</span>
+<span>Game</span>
+<span
+    className="text-right">Skor</span>
+<span
+    className="text-right">Tanggal</span>
+</div>
+                {filteredScores.map((s) => (<div key={s.id}
+    className="grid grid-cols-[1.1fr_0.9fr_1fr_0.6fr_0.8fr] items-center gap-1 border-t border-black/10 px-2 py-2.5 text-xs font-bold">
+<span>{s.name}</span>
+<span>{s.outlet || '-'}</span>
+<span>{s.game}</span>
+<span
+    className="text-right font-black">{s.game === 'Final Tes Marathon' && s.benar != null ? (<>
+<span
+    className="block">Benar {s.benar} • Salah {s.salah ?? 0} • Poin {s.poin ?? s.score}</span>
+<span
+    className="block text-[11px]">Dijawab {s.dijawab ?? s.total}</span>
+</>) : `${s.score} / ${s.total}`}</span>
+<span
+    className="text-right">{s.date || '-'}</span>
+</div>))}
+              </div>
+            )}
+            <div
+    className="mt-4 rounded-2xl bg-white/10 p-4">
+<h3
+    className="font-black text-[#FFCC00]">Skor kamu • {playerOutlet} — {scoreDate}</h3>{myScores.length === 0 ? <p
+    className="mt-2 text-sm font-bold text-white/80">Belum ada skor kamu di tanggal ini.</p> : (<ul
+    className="mt-2 grid gap-1 text-sm font-bold">{myScores.map((s) =>
+<li key={s.id}>{s.game === 'Final Tes Marathon' && s.benar != null ? `${s.game}: Benar ${s.benar} • Salah ${s.salah ?? 0} • Poin ${s.poin ?? s.score} • Dijawab ${s.dijawab ?? s.total}` : `${s.game}: ${s.score} / ${s.total}`}</li>)}</ul>)}</div>
+<p
+    className="mt-3 text-center text-xs font-bold text-white/60">Skor tersimpan di papan skor ini.</p>
+<button
+    type="button"
+    onClick={() => setShowScores(false)}
+    className="mt-4 h-12 w-full rounded-full bg-[#FFCC00] font-black text-black">KEMBALI</button>
+</div>
+</div>
+</div>
+</div>
+      )}
+
+      {!quiz && game && !(game === 'marathon' && marathon) && (
+        <div
+    className="fixed inset-0 z-50 overflow-y-auto bg-black/75 px-3 pb-5 pt-4" role="dialog" aria-modal="true">
+<div
+    className="flex min-h-full items-center justify-center">
+<div
+    className="w-full max-w-[390px] overflow-hidden rounded-[24px] bg-[#111111] text-white">
+<div
+    className="flex items-center justify-between bg-[#FFCC00] px-4 py-3 text-black">
+<h2
+    className="text-xl font-black">{gameCopy[game].title}</h2>
+<button
+    type="button"
+    onClick={() => setGame(null)}
+    className="grid h-9 w-9 place-items-center rounded-full bg-black text-[#FFCC00]">
+<X size={18} />
+</button>
+</div>
+<div
+    className="p-4">
+<p
+    className="text-sm font-bold text-white/90">{gameCopy[game].text}</p>
+<p
+    className="mt-3 rounded-xl bg-white/10 p-3 text-center text-sm font-black text-[#FFCC00]">Kamu lagi di {stage.label} — {stage.subtitle}</p>
+<button
+    onClick={() => { if (game === 'marathon') startMarathon(); else startQuiz(game); }}
+    className="mt-4 h-12 w-full rounded-full bg-[#FFCC00] font-black text-black">MULAI MAIN</button>
+<button
+    onClick={() => setGame(null)}
+    className="mt-2 h-11 w-full rounded-full bg-white/15 font-black text-white">TUTUP</button>
+</div>
+</div>
+</div>
+</div>
+      )}
+    </div>
+  );
+}
