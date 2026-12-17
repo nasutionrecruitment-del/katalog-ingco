@@ -479,7 +479,7 @@ export default function App() {
       <div className="mt-2 rounded-t-xl bg-amber-600 py-2 text-2xl font-black text-white">3</div>
     </div>
   </div>
-</</section><section aria-label="Juara Minggu Ini" className="mt-3 w-full rounded-[20px] bg-[#111111] p-3 sm:mt-4 sm:p-4 border-[3px] border-[#FFCC00]">
+</section><section aria-label="Juara Minggu Ini" className="mt-3 w-full rounded-[20px] bg-[#111111] p-3 sm:mt-4 sm:p-4 border-[3px] border-[#FFCC00]">
             <h2 className="text-[clamp(1rem,3.6vw,1.55rem)] font-black leading-tight text-[#FFCC00] [overflow-wrap:anywhere]">JUARA MINGGU INI - FINAL TES</h2>
             {juaraMingguIni.length === 0 ? (
               <p className="mt-2 text-sm font-bold text-white/80 [overflow-wrap:anywhere]">Belum ada yang ngerjain Final Tes Marathon minggu ini.</p>
