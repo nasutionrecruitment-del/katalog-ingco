@@ -21,14 +21,14 @@ import photoS2CBNLI2068 from './b9ec835f52501618-image_search_1_ingco_cbnli2068_
 import photoS2CCVLI2025021 from './3caa2ab5672e8ebb-image_search_2_ingco_ccvli2025021_concrete_vibrator_cordless_20v.png';
 import photoS2CDLI12456 from './b717000a94bd5de8-image_search_3_ingco_cdli12456_cordless_drill_12v.png';
 import photoS2CGTLI20301 from './622ca3513abfd999-image_search_4_ingco_cgtli20301_grass_trimmer_20v.png';
-import photoS2CTHLI20018 from './16612b47dfa1a99f-image_search_5_ingco_cthli20018_hedge_trimmer_20v.png';
+import photoS2CHTLI20018 from './16612b47dfa1a99f-image_search_5_ingco_cthli20018_hedge_trimmer_20v.png';
 import photoS2CIDLI12206 from './aa3ed63e1b738581-image_search_6_ingco_cidli12206_impact_drill_12v.png';
 import photoS2CIRLI2028 from './559fbe69ba3f7549-image_search_0_ingco_cirli2028_impact_driver_20v.png';
 import photoS2CMGLI0801 from './2d5b99624ee9835e-image_search_1_ingco_cmgli0801_mini_die_grinder_8v.png';
 import photoS2CPWLI20382 from './49018de05f1af6a9-image_search_2_ingco_cpwli20382_jet_cleaner_cordless_20v.png';
 import photoS2CRCLI2005 from './75de17d06ea92246-image_search_3_ingco_crcli2005_hydraulic_cable_cutter_battery.png';
 import photoS2CRLI20401 from './ffa08c48b2cb227e-image_search_4_ingco_crli20401_cordless_planer_20v.png';
-import photoS2CSLI20042 from './0679a86218f76473-image_search_5_ingco_csli20042_spray_gun_cordless_20v.png';
+import photoS2CSGLI20042 from './0679a86218f76473-image_search_5_ingco_csli20042_spray_gun_cordless_20v.png';
 import photoS2CSLI1851 from './aa1fe641d1285c22-image_search_6_ingco_csli1851_circular_saw_20v_185mm.png';
 import photoS2CTVLI20018 from './1b9b074334bedd08-image_search_0_ingco_ctvli20018_tile_vibrator_20v.png';
 import photoS2CVLI20158 from './57ad69ba135ad9f7-image_search_1_ingco_cvli20158_vacuum_cleaner_mini_20v.png';
@@ -78,7 +78,7 @@ type Product = { number: number; code: string; name: string; variant: string; sp
 const productPhotos: Record<string, string> = {
   FBLI20021: photoS1FBLI20021, 'HGV P01': photoS1HGVP01, HTC06001: photoS1HTC06001, HTC08001: photoS1HTC08001, SPG3508: photoS1SPG3508,
   AAC1408: photoS2AAC1408, AB8038: photoS2AB8038, ACN50401: photoS2ACN50401, AG200018: photoS2AG200018, AIW341302: photoS2AIW341302, BG61502: photoS2BG61502,
-  CABLI20428: photoS2CABLI20428, CAGLI7601: photoS2CAGLI7601, CBNLI2068: photoS2CBNLI2068, CCVLI2025021: photoS2CCVLI2025021, CDLI12456: photoS2CDLI12456, CGTLI20301: photoS2CGTLI20301, CTHLI20018: photoS2CTHLI20018, CIDLI12206: photoS2CIDLI12206, CIRLI2028: photoS2CIRLI2028, CMGLI0801: photoS2CMGLI0801, CPWLI20382: photoS2CPWLI20382, CRCLI2005: photoS2CRCLI2005, CRLI20401: photoS2CRLI20401, CSLI20042: photoS2CSLI20042, CSLI1851: photoS2CSLI1851, CTVLI20018: photoS2CTVLI20018, CVLI20158: photoS2CVLI20158, DCM62001: photoS2DCM62001, FBCPK2212: photoS2FBCPK2212, FBLI12153: photoS2FBLI12153, FBLI20011: photoS2FBLI20011,
+  CABLI20428: photoS2CABLI20428, CAGLI7601: photoS2CAGLI7601, CBNLI2068: photoS2CBNLI2068, CCVLI2025021: photoS2CCVLI2025021, CDLI12456: photoS2CDLI12456, CGTLI20301: photoS2CGTLI20301, CHTLI20018: photoS2CHTLI20018, CIDLI12206: photoS2CIDLI12206, CIRLI2028: photoS2CIRLI2028, CMGLI0801: photoS2CMGLI0801, CPWLI20382: photoS2CPWLI20382, CRCLI2005: photoS2CRCLI2005, CRLI20401: photoS2CRLI20401, CSGLI20042: photoS2CSGLI20042, CSLI1851: photoS2CSLI1851, CTVLI20018: photoS2CTVLI20018, CVLI20158: photoS2CVLI20158, DCM62001: photoS2DCM62001, FBCPK2212: photoS2FBCPK2212, FBLI12153: photoS2FBLI12153, FBLI20011: photoS2FBLI20011,
 };
 const stages = [
   { id: 1 as StageId, label: 'TAHAP 1', subtitle: '25 Best Product', book: 'text-[#1FA84F]', totalLabel: '25 Best Product' },
@@ -112,14 +112,14 @@ const marathonSpecs: Record<string, { true: string; false: string }> = {
   CCVLI2025021: { true: 'CCVLI2025021 adalah vibrator beton tanpa kabel 20V', false: 'CCVLI2025021 adalah vibrator beton pakai kabel' },
   CDLI12456: { true: 'CDLI12456 adalah bor 12V', false: 'CDLI12456 adalah bor 20V' },
   CGTLI20301: { true: 'CGTLI20301 adalah grass trimmer tanpa kabel 20V', false: 'CGTLI20301 adalah grass trimmer tanpa kabel 12V' },
-  CTHLI20018: { true: 'CTHLI20018 adalah hedge trimmer 20V', false: 'CTHLI20018 adalah hedge trimmer 12V' },
+  CHTLI20018: { true: 'CHTLI20018 adalah hedge trimmer 20V', false: 'CHTLI20018 adalah hedge trimmer 12V' },
   CIDLI12206: { true: 'CIDLI12206 adalah impact drill 12V', false: 'CIDLI12206 adalah impact drill 20V' },
   CIRLI2028: { true: 'CIRLI2028 adalah impact driver 20V', false: 'CIRLI2028 adalah impact driver 12V' },
   CMGLI0801: { true: 'CMGLI0801 adalah mini die grinder baterai 8V', false: 'CMGLI0801 adalah mini die grinder baterai 20V' },
   CPWLI20382: { true: 'CPWLI20382 adalah jet cleaner tanpa kabel 20V', false: 'CPWLI20382 adalah jet cleaner pakai kabel' },
   CRCLI2005: { true: 'CRCLI2005 adalah cable cutter hidrolik pakai baterai', false: 'CRCLI2005 adalah cable cutter manual' },
   CRLI20401: { true: 'CRLI20401 adalah planer / serut kayu tanpa kabel 20V', false: 'CRLI20401 adalah planer / serut kayu tanpa kabel 12V' },
-  CSLI20042: { true: 'CSLI20042 adalah spray gun tanpa kabel 20V', false: 'CSLI20042 adalah spray gun pakai kabel' },
+  CSGLI20042: { true: 'CSGLI20042 adalah spray gun tanpa kabel 20V', false: 'CSGLI20042 adalah spray gun pakai kabel' },
   CSLI1851: { true: 'CSLI1851 adalah circular saw 20V mata 185 mm', false: 'CSLI1851 adalah circular saw 20V mata 140 mm' },
   CTVLI20018: { true: 'CTVLI20018 adalah tile vibrator 20V', false: 'CTVLI20018 adalah tile vibrator 12V' },
   CVLI20158: { true: 'CVLI20158 adalah vacuum mini tanpa kabel 20V', false: 'CVLI20158 adalah vacuum mini tanpa kabel 12V' },
@@ -171,14 +171,14 @@ const kegunaanTahap2: Record<string, string> = {
   CCVLI2025021: "Memadatkan adukan beton supaya tidak berongga saat pengecoran. Untuk cor tiang, balok, dan lantai.",
   CDLI12456: "Mengebor kayu, besi tipis, dan memasang / melepas sekrup pakai baterai 12V. Bor ringan untuk kerja harian.",
   CGTLI20301: "Memotong rumput dan merapikan pinggiran taman tanpa kabel. Untuk halaman rumah dan taman.",
-  CTHLI20018: "Memangkas dan merapikan pagar tanaman / semak tanpa kabel. Untuk taman dan halaman.",
+  CHTLI20018: "Memangkas dan merapikan pagar tanaman / semak tanpa kabel. Untuk taman dan halaman.",
   CIDLI12206: "Mengebor tembok, kayu, dan besi tipis dengan fungsi impact, pakai baterai 12V. Bor ringan untuk pasang-pasang di rumah.",
   CIRLI2028: "Memasang dan melepas sekrup / baut dengan hentakan (impact) tanpa kabel. Untuk rakit furniture dan kerja kayu.",
   CMGLI0801: "Menggerinda, mengukir, dan menghaluskan detail kecil pakai baterai 8V. Untuk kerajinan, poles kecil, dan finishing.",
   CPWLI20382: "Menyemprot air bertekanan tanpa kabel untuk mencuci motor, mobil, dan lantai. Pakai baterai 20V.",
   CRCLI2005: "Memotong kabel besar / kabel tembaga dengan tenaga hidrolik baterai. Untuk kerja instalasi listrik.",
   CRLI20401: "Menyerut dan meratakan permukaan kayu tanpa kabel. Untuk merapikan papan dan kusen kayu.",
-  CSLI20042: "Menyemprot cat ke tembok, pagar, dan furniture tanpa kabel. Untuk pengecatan lebih cepat dan rata.",
+  CSGLI20042: "Menyemprot cat ke tembok, pagar, dan furniture tanpa kabel. Untuk pengecatan lebih cepat dan rata.",
   CSLI1851: "Memotong papan kayu, triplek, dan multiplek dengan mata 185mm tanpa kabel. Untuk kerja kayu dan bangunan.",
   CTVLI20018: "Meratakan dan merekatkan keramik / granit ke adukan dengan getaran. Supaya keramik tidak kopong.",
   CVLI20158: "Menyedot debu kecil di mobil, meja kerja, dan sudut ruangan tanpa kabel. Vakum mini pakai baterai 20V.",
@@ -228,14 +228,14 @@ const stage2Products: Product[] = [
   { number: 10, code: 'CCVLI2025021', name: 'MESIN VIBRATOR CORDLESS 20V', variant: '2B&1FC', spec: '20V | 2 BATERAI & 1 CHARGER', kind: 'vibrator' },
   { number: 11, code: 'CDLI12456', name: 'MESIN BOR CORDLESS 12V', variant: '1B+M.OBENG', spec: '12V | CORDLESS | 1 BATERAI + M.OBENG', kind: 'drill' },
   { number: 12, code: 'CGTLI20301', name: 'MESIN POTONG RUMPUT 20V', variant: '1B&1FC', spec: '20V | 1 BATERAI & 1 CHARGER', kind: 'grass' },
-  { number: 13, code: 'CTHLI20018', name: 'MESIN PANGKAS DAHAN CORDLESS 20V HD', variant: 'HD', spec: '20V | CORDLESS | HD', kind: 'hedge' },
+  { number: 13, code: 'CHTLI20018', name: 'MESIN PANGKAS DAHAN CORDLESS 20V HD', variant: 'HD', spec: '20V | CORDLESS | HD', kind: 'hedge' },
   { number: 14, code: 'CIDLI12206', name: 'MESIN BOR IMPACT CORDLESS 12V*', variant: '2B TYPE C', spec: '12V | CORDLESS | 2 BATERAI | TYPE C', kind: 'drill' },
   { number: 15, code: 'CIRLI2028', name: 'MESIN IMPACT DRIVER 20V', variant: '2B&1FC', spec: '20V | 2 BATERAI & 1 CHARGER', kind: 'impact-driver' },
   { number: 16, code: 'CMGLI0801', name: 'MESIN MINI DIE GRINDER 8V', variant: '8V', spec: '8V | MINI DIE GRINDER', kind: 'die-grinder' },
   { number: 17, code: 'CPWLI20382', name: 'MESIN JET CLEANER CORDLESS 20V', variant: '20V', spec: '20V | CORDLESS | JET CLEANER', kind: 'jet-cleaner' },
   { number: 18, code: 'CRCLI2005', name: 'MESIN POTONG PENGUPAS KABEL HIDROLIK BATERAI', variant: 'HIDROLIK BATERAI', spec: 'HIDROLIK | BATERAI | POTONG & PENGUPAS KABEL', kind: 'cable-cutter' },
   { number: 19, code: 'CRLI20401', name: 'MESIN KETAM CORDLESS 20V', variant: '20V', spec: '20V | CORDLESS | KETAM', kind: 'planer' },
-  { number: 20, code: 'CSLI20042', name: 'SPRAY GUN CORDLESS 20V', variant: '1B+1FC', spec: '20V | CORDLESS | 1 BATERAI + 1 CHARGER', kind: 'spray' },
+  { number: 20, code: 'CSGLI20042', name: 'SPRAY GUN CORDLESS 20V', variant: '1B+1FC', spec: '20V | CORDLESS | 1 BATERAI + 1 CHARGER', kind: 'spray' },
   { number: 21, code: 'CSLI1851', name: 'MESIN CIRCULAR SAW CORDLESS 20V', variant: '20V', spec: '20V | CORDLESS | CIRCULAR SAW', kind: 'saw' },
   { number: 22, code: 'CTVLI20018', name: 'MESIN VIBRASI UBIN 20V', variant: '1B&1FC', spec: '20V | 1 BATERAI & 1 CHARGER', kind: 'tile-vibrator' },
   { number: 23, code: 'CVLI20158', name: 'VACUUM CLEANER MINI 20V', variant: '20V', spec: '20V | MINI | VACUUM CLEANER', kind: 'vacuum' },
@@ -320,6 +320,25 @@ export default function App() {
   const [marathon, setMarathon] = useState<MarathonState | null>(null);
   const savedMarathonId = useRef<string | null>(null);
   const marathonUsedRef = useRef<Set<string>>(new Set());
+    const crewGroups: { gerai: string; nama: string[] }[] = [
+    { gerai: 'Gerai Gatsu', nama: ['Marco Pratama', 'Ramawita Simbolon'] },
+    { gerai: 'Gerai Bogor', nama: ['Agung Pratama', 'Novelia Anggraini'] },
+    { gerai: 'Gerai Setia Budi', nama: ['Yusnani Purba', 'M. Ridho Putra'] },
+    { gerai: 'Gerai Pekanbaru', nama: ['Istiqomah', 'Nikita Annabella'] },
+    { gerai: 'Gerai Katamso', nama: ['Syaiful Amri', 'Ahmad Zahran Riziq'] },
+    { gerai: 'Gerai HM Yamin', nama: ['Rozan Arafif', 'M. Prayogi'] },
+    { gerai: 'Gerai City Hardware', nama: ['Dian Novita', 'Kirana Dewi', 'M. Wahyudi'] },
+  ];
+  const [crewPick, setCrewPick] = useState('');
+  const [readyTick, setReadyTick] = useState(false);
+  const [nowTick, setNowTick] = useState(Date.now());
+  const marathonCrewRef = useRef<{ name: string; outlet: string } | null>(null);
+  useEffect(() => { const t = setInterval(() => setNowTick(Date.now()), 20000); return () => clearInterval(t); }, []);
+  const jakartaNow = new Date(new Date(nowTick).toLocaleString('en-US', { timeZone: 'Asia/Jakarta' }));
+  const isFinalOpen = jakartaNow.getDay() === 6 && jakartaNow.getHours() >= 13 && jakartaNow.getHours() < 15;
+  const finalDateKey = localDateString(jakartaNow);
+  const hpSudahMain = (() => { try { return !!localStorage.getItem('finaltes_' + finalDateKey); } catch { return false; } })();
+  const namaSudahMain = crewPick ? scores.some((s) => s.game === 'Final Tes Marathon' && s.date === finalDateKey && s.name === crewPick.split('|')[0]) : false;
   const marathonFeedbackTimeoutRef = useRef<number | null>(null);
 
   useEffect(() => {
@@ -358,7 +377,7 @@ export default function App() {
     if (!marathon || marathon.phase !== 'finished' || !playerName || !playerOutlet) return;
     if (savedMarathonId.current === marathon.id) return;
     savedMarathonId.current = marathon.id;
-    const value = { name: playerName, outlet: playerOutlet, date: localDateString(), game: 'Final Tes Marathon', score: marathon.points, total: marathon.answered, benar: marathon.correct, salah: marathon.wrong, dijawab: marathon.answered, poin: marathon.points, timestamp: new Date().toISOString() };
+    const value = { name: marathonCrewRef.current?.name ?? playerName, outlet: marathonCrewRef.current?.outlet ?? playerOutlet, date: finalDateKey, game: 'Final Tes Marathon', score: marathon.points, total: marathon.answered, benar: marathon.correct, salah: marathon.wrong, dijawab: marathon.answered, poin: marathon.points, timestamp: new Date().toISOString() };
     callRecords("records.create", { collection: 'ingco_scores', value, idempotency_key: `marathon-${marathon.id}` }).then(() => reloadScores()).catch((e) => setMarathon((prev) => (prev ? { ...prev, saveError: e instanceof Error ? e.message : 'Skor belum tersimpan.' } : prev)));
   }, [marathon, playerName, playerOutlet]);
 
@@ -381,6 +400,11 @@ export default function App() {
   const closeGame = () => { setGame(null); setQuiz(null); setMarathon(null); };
   const closeMarathon = () => { if (marathonFeedbackTimeoutRef.current !== null) { window.clearTimeout(marathonFeedbackTimeoutRef.current); marathonFeedbackTimeoutRef.current = null; } setMarathon(null); setGame(null); };
   const startMarathon = () => {
+        const hpCheck = (() => { try { return !!localStorage.getItem('finaltes_' + finalDateKey); } catch { return false; } })();
+    if (!isFinalOpen || !crewPick || !readyTick || hpCheck || namaSudahMain) return;
+    const crewParts = crewPick.split('|');
+    marathonCrewRef.current = { name: crewParts[0], outlet: crewParts[1] };
+    try { localStorage.setItem('finaltes_' + finalDateKey, crewParts[0]); } catch {}
     if (marathonFeedbackTimeoutRef.current !== null) { window.clearTimeout(marathonFeedbackTimeoutRef.current); marathonFeedbackTimeoutRef.current = null; }
     marathonUsedRef.current = new Set(); const first = buildMarathonQuestion(marathonUsedRef.current); if (!first) return;
     setMarathon({ id: `${Date.now()}-${Math.random().toString(36).slice(2, 8)}`, endAt: Date.now() + 7 * 60 * 1000, remaining: 7 * 60 * 1000, current: first, selected: null, answered: 0, correct: 0, wrong: 0, points: 0, phase: 'playing', saveError: null });
@@ -426,6 +450,21 @@ export default function App() {
     list.forEach((s) => { const key = s.name + '|' + s.outlet; const prev = byName.get(key); const poin = s.poin ?? s.score; const prevPoin = prev ? (prev.poin ?? prev.score) : -9999; if (!prev || poin > prevPoin) byName.set(key, s); });
     return Array.from(byName.values()).sort((a, b) => (b.poin ?? b.score) - (a.poin ?? a.score)).slice(0, 3);
   }, [scores]);
+    const juaraBertahan = useMemo(() => {
+    const list = scores.filter((s) => s.game === 'Final Tes Marathon' && (s.poin ?? s.score) >= 350);
+    return list.sort((a, b) => (b.poin ?? b.score) - (a.poin ?? a.score))[0] ?? null;
+  }, [scores]);
+  const penantangMingguIni = useMemo(() => {
+    const diffToSaturday = (jakartaNow.getDay() + 1) % 7;
+    const saturday = new Date(jakartaNow.getFullYear(), jakartaNow.getMonth(), jakartaNow.getDate() - diffToSaturday);
+    const friday = new Date(saturday.getFullYear(), saturday.getMonth(), saturday.getDate() + 6);
+    const start = localDateString(saturday);
+    const end = localDateString(friday);
+    const list = scores.filter((s) => s.game === 'Final Tes Marathon' && s.date >= start && s.date <= end && (s.poin ?? s.score) >= 350 && s.name !== juaraBertahan?.name);
+    const byName = new Map<string, ScoreEntry>();
+    list.forEach((s) => { const prev = byName.get(s.name); if (!prev || (s.poin ?? s.score) > (prev.poin ?? prev.score)) byName.set(s.name, s); });
+    return Array.from(byName.values()).sort((a, b) => (b.poin ?? b.score) - (a.poin ?? a.score)).slice(0, 2);
+  }, [scores, juaraBertahan, finalDateKey]);
   const isLoggedIn = playerName !== null && playerOutlet !== null;
 
   return (
@@ -462,20 +501,20 @@ export default function App() {
   <p className="mt-1 text-xs font-bold text-white/70">Final Tes Marathon • Sabtu 13.00 - 15.00 WIB</p>
   <div className="mt-4 flex items-end justify-center gap-2">
     <div className="w-[30%]">
-      <img src={fotoJuara2} alt="Juara 2" className="mx-auto h-20 w-20 rounded-full border-4 border-gray-300 object-cover" />
-      <p className="mt-2 font-black text-white">Prabowo</p>
+      <div className="mx-auto grid h-20 w-20 place-items-center rounded-full border-4 border-gray-300 bg-gray-300 text-xl font-black text-black">{penantangMingguIni[0] ? penantangMingguIni[0].name.split(' ').map((w) => w[0]).slice(0, 3).join('') : '?'}</div>
+      <p className="mt-2 font-black text-white">{penantangMingguIni[0]?.name ?? 'Belum Ada'}</p><p className="text-xs font-bold text-white/70">{penantangMingguIni[0] ? (penantangMingguIni[0].poin ?? penantangMingguIni[0].score) + ' Poin' : 'Target 350 Poin'}</p>
       <div className="mt-2 rounded-t-xl bg-gray-300 py-3 text-2xl font-black text-black">2</div>
     </div>
     <div className="w-[34%]">
       <p className="text-3xl">👑</p>
-      <img src={fotoJuara1} alt="Juara 1" className="mx-auto h-24 w-24 rounded-full border-4 border-[#FFCC00] object-cover" />
-      <p className="mt-2 text-lg font-black text-[#FFCC00]">Bahlil</p>
+      <div className="mx-auto grid h-24 w-24 place-items-center rounded-full border-4 border-[#FFCC00] bg-[#FFCC00] text-2xl font-black text-black">{juaraBertahan ? juaraBertahan.name.split(' ').map((w) => w[0]).slice(0, 3).join('') : '?'}</div>
+      <p className="mt-2 text-lg font-black text-[#FFCC00]">{juaraBertahan?.name ?? 'Belum Ada'}</p><p className="text-xs font-bold text-white/70">{juaraBertahan ? (juaraBertahan.poin ?? juaraBertahan.score) + ' Poin' : 'Target 350 Poin'}</p>
       <p className="text-xs font-black text-white">JUARA BERTAHAN</p>
       <div className="mt-2 rounded-t-xl bg-[#FFCC00] py-6 text-3xl font-black text-black">1</div>
     </div>
     <div className="w-[30%]">
-      <img src={fotoJuara3} alt="Juara 3" className="mx-auto h-20 w-20 rounded-full border-4 border-amber-600 object-cover" />
-      <p className="mt-2 font-black text-white">Pigai</p>
+      <div className="mx-auto grid h-20 w-20 place-items-center rounded-full border-4 border-amber-600 bg-amber-600 text-xl font-black text-white">{penantangMingguIni[1] ? penantangMingguIni[1].name.split(' ').map((w) => w[0]).slice(0, 3).join('') : '?'}</div>
+      <p className="mt-2 font-black text-white">{penantangMingguIni[1]?.name ?? 'Belum Ada'}</p><p className="text-xs font-bold text-white/70">{penantangMingguIni[1] ? (penantangMingguIni[1].poin ?? penantangMingguIni[1].score) + ' Poin' : 'Target 350 Poin'}</p>
       <div className="mt-2 rounded-t-xl bg-amber-600 py-2 text-2xl font-black text-white">3</div>
     </div>
   </div>
@@ -597,7 +636,7 @@ export default function App() {
       )}
 
       {!quiz && game && !(game === 'marathon' && marathon) && (
-        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 px-3 pb-5 pt-4" role="dialog" aria-modal="true"><div className="flex min-h-full items-center justify-center"><div className="w-full max-w-[390px] overflow-hidden rounded-[24px] bg-[#111111] text-white"><div className="flex items-center justify-between bg-[#FFCC00] px-4 py-3 text-black"><h2 className="text-xl font-black">{gameCopy[game].title}</h2><button type="button" onClick={() => setGame(null)} className="grid h-9 w-9 place-items-center rounded-full bg-black text-[#FFCC00]"><X size={18} /></button></div><div className="p-4"><p className="text-sm font-bold text-white/90">{gameCopy[game].text}</p><p className="mt-3 rounded-xl bg-white/10 p-3 text-center text-sm font-black text-[#FFCC00]">Kamu lagi di {stage.label} — {stage.subtitle}</p><button onClick={() => { if (game === 'marathon') startMarathon(); else startQuiz(game); }} className="mt-4 h-12 w-full rounded-full bg-[#FFCC00] font-black text-black">MULAI MAIN</button><button onClick={() => setGame(null)} className="mt-2 h-11 w-full rounded-full bg-white/15 font-black text-white">TUTUP</button></div></div></div></div>
+        <div className="fixed inset-0 z-50 overflow-y-auto bg-black/75 px-3 pb-5 pt-4" role="dialog" aria-modal="true"><div className="flex min-h-full items-center justify-center"><div className="w-full max-w-[390px] overflow-hidden rounded-[24px] bg-[#111111] text-white"><div className="flex items-center justify-between bg-[#FFCC00] px-4 py-3 text-black"><h2 className="text-xl font-black">{gameCopy[game].title}</h2><button type="button" onClick={() => setGame(null)} className="grid h-9 w-9 place-items-center rounded-full bg-black text-[#FFCC00]"><X size={18} /></button></div><div className="p-4"><p className="text-sm font-bold text-white/90">{gameCopy[game].text}</p><p className="mt-3 rounded-xl bg-white/10 p-3 text-center text-sm font-black text-[#FFCC00]">Kamu lagi di {stage.label} — {stage.subtitle}</p>{game === 'marathon' && (<div className="mt-4 rounded-2xl bg-white/10 p-3 text-left"><p className="text-sm font-black text-[#FFCC00]">Pilih nama kamu</p><select value={crewPick} onChange={(e) => { setCrewPick(e.target.value); setReadyTick(false); }} className="mt-2 h-12 w-full rounded-full bg-white px-4 font-black text-black"><option value="">-- Tick nama kamu --</option>{crewGroups.map((g) => (<optgroup key={g.gerai} label={g.gerai}>{g.nama.map((n) => (<option key={n} value={n + '|' + g.gerai}>{n} - {g.gerai}</option>))}</optgroup>))}</select><p className="mt-3 text-xs font-bold text-white/80">Final Tes hanya 1x per Sabtu. Keluar di tengah tetap dihitung. Skor pertama yang resmi.</p><label className="mt-3 flex items-center gap-2 text-sm font-black text-white"><input type="checkbox" checked={readyTick} onChange={(e) => setReadyTick(e.target.checked)} className="h-5 w-5" />Saya siap, mulai sekarang</label>{!isFinalOpen && <p className="mt-3 rounded-xl bg-black/40 p-3 text-center text-sm font-black text-[#FFCC00]">🔒 Final Tes dibuka Sabtu 13.00-15.00 WIB</p>}{(hpSudahMain || namaSudahMain) && <p className="mt-3 rounded-xl bg-black/40 p-3 text-center text-sm font-black text-[#FFCC00]">Kamu sudah ikut Final Tes minggu ini. Terkunci sampai Sabtu depan.</p>}</div>)}<button onClick={() => { if (game === 'marathon') startMarathon(); else startQuiz(game); }} className="mt-4 h-12 w-full rounded-full bg-[#FFCC00] font-black text-black">MULAI MAIN</button><button onClick={() => setGame(null)} className="mt-2 h-11 w-full rounded-full bg-white/15 font-black text-white">TUTUP</button></div></div></div></div>
       )}
     </div>
   );
