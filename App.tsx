@@ -1,6 +1,9 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { BookOpen, Sparkles, X, Search, ChevronLeft, ChevronRight, Lock, Trophy } from 'lucide-react';
 import JuaraFinalTes from './src/JuaraFinalTes';
+import fotoJuara1 from './src/foto_juara_1.jpg';
+import fotoJuara2 from './src/foto_juara_2.jpg';
+import fotoJuara3 from './src/foto_juara_3.jpg';
 import photoS1FBLI20021 from './29359e94930a980e-image_search_10_ingco_fbli20021_battery_20v_2ah.png';
 import photoS1HGVP01 from './816c8b62c890cdf0-image_search_2_ingco_hgv_p01_rubber_gloves.png';
 import photoS1HTC06001 from './6c9691ab8946877a-image_search_3_ingco_htc06001_tile_cutter_60cm.png';
@@ -454,7 +457,29 @@ export default function App() {
             {stages.map((s) => { const active = s.id === stageId; const locked = s.id !== 2; return (<button key={s.id} type="button" onClick={locked ? undefined : () => chooseStage(s.id)} disabled={locked} className={`flex min-h-[68px] flex-col items-center justify-center rounded-[13px] bg-[#FFCC00] px-2 py-2.5 text-black ${locked ? 'cursor-not-allowed opacity-60' : ''} ${active ? 'shadow-[0_0_0_3px_#FFFFFF]' : ''}`}><span className="flex items-center gap-1">{locked ? <Lock className="h-3.5 w-3.5" /> : <BookOpen className={`h-3.5 w-3.5 fill-current ${s.book}`} />}</span><span className="mt-1 text-[clamp(0.78rem,2.8vw,1.05rem)] font-black">{s.label}</span><span className="mt-0.5 text-[clamp(0.6rem,2.1vw,0.78rem)] font-black">{locked ? 'TERKUNCI' : s.subtitle}</span></button>); })}
           </div>
           <div className="mt-3 flex w-full items-center gap-2.5 rounded-full bg-[#FFCC00] px-3 py-3 text-black"><BookOpen className="h-5 w-5 shrink-0 fill-current text-[#1FA84F]" /><p className="min-w-0 flex-1 text-[clamp(0.76rem,2.65vw,1.02rem)] font-black">Kamu lagi di {stage.label} — {stage.subtitle}. Fokus sini dulu.</p></div>
-          <section aria-label="Juara Minggu Ini" className="mt-3 w-full rounded-[20px] bg-[#111111] p-3 sm:mt-4 sm:p-4 border-[3px] border-[#FFCC00]">
+          <section aria-label="Juara Bertahan" className="mt-3 w-full rounded- bg-[#111111] p-3 sm:mt-4 sm:p-4 border- border-[#FFCC00] text-center">
+  <h2 className="text-[clamp(1rem,3.6vw,1.55rem)] font-black text-[#FFCC00]">👑 JUARA BERTAHAN 👑</h2>
+  <p className="mt-1 text-xs font-bold text-white/70">Final Tes Marathon • Sabtu 13.00 - 15.00 WIB</p>
+  <div className="mt-4 flex items-end justify-center gap-2">
+    <div className="w-[30%]">
+      <img src={fotoJuara2} alt="Juara 2" className="mx-auto h-20 w-20 rounded-full border-4 border-gray-300 object-cover" />
+      <p className="mt-2 font-black text-white">Prabowo</p>
+      <div className="mt-2 rounded-t-xl bg-gray-300 py-3 text-2xl font-black text-black">2</div>
+    </div>
+    <div className="w-[34%]">
+      <p className="text-3xl">👑</p>
+      <img src={fotoJuara1} alt="Juara 1" className="mx-auto h-24 w-24 rounded-full border-4 border-[#FFCC00] object-cover" />
+      <p className="mt-2 text-lg font-black text-[#FFCC00]">Bahlil</p>
+      <p className="text-xs font-black text-white">JUARA BERTAHAN</p>
+      <div className="mt-2 rounded-t-xl bg-[#FFCC00] py-6 text-3xl font-black text-black">1</div>
+    </div>
+    <div className="w-[30%]">
+      <img src={fotoJuara3} alt="Juara 3" className="mx-auto h-20 w-20 rounded-full border-4 border-amber-600 object-cover" />
+      <p className="mt-2 font-black text-white">Pigai</p>
+      <div className="mt-2 rounded-t-xl bg-amber-600 py-2 text-2xl font-black text-white">3</div>
+    </div>
+  </div>
+</</section><section aria-label="Juara Minggu Ini" className="mt-3 w-full rounded-[20px] bg-[#111111] p-3 sm:mt-4 sm:p-4 border-[3px] border-[#FFCC00]">
             <h2 className="text-[clamp(1rem,3.6vw,1.55rem)] font-black leading-tight text-[#FFCC00] [overflow-wrap:anywhere]">JUARA MINGGU INI - FINAL TES</h2>
             {juaraMingguIni.length === 0 ? (
               <p className="mt-2 text-sm font-bold text-white/80 [overflow-wrap:anywhere]">Belum ada yang ngerjain Final Tes Marathon minggu ini.</p>
