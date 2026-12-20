@@ -501,19 +501,19 @@ export default function App() {
   <p className="mt-1 text-xs font-bold text-white/70">Final Tes Marathon • Sabtu 13.00 - 15.00 WIB</p>
   <div className="mt-4 flex items-end justify-center gap-2">
     <div className="w-[30%]">
-      <div className="mx-auto grid h-20 w-20 place-items-center rounded-full border-4 border-gray-300 bg-gray-300 text-xl font-black text-black">{penantangMingguIni[0] ? penantangMingguIni[0].name.split(' ').map((w) => w[0]).slice(0, 3).join('') : '?'}</div>
+      <img src={fotoJuara2} alt="Juara 2" className="mx-auto h-20 w-20 rounded-full border-4 border-gray-300 object-cover object-center" />
       <p className="mt-2 font-black text-white">{penantangMingguIni[0]?.name ?? 'Belum Ada'}</p><p className="text-xs font-bold text-white/70">{penantangMingguIni[0] ? (penantangMingguIni[0].poin ?? penantangMingguIni[0].score) + ' Poin' : 'Target 350 Poin'}</p>
       <div className="mt-2 rounded-t-xl bg-gray-300 py-3 text-2xl font-black text-black">2</div>
     </div>
     <div className="w-[34%]">
       <p className="text-3xl">👑</p>
-      <div className="mx-auto grid h-24 w-24 place-items-center rounded-full border-4 border-[#FFCC00] bg-[#FFCC00] text-2xl font-black text-black">{juaraBertahan ? juaraBertahan.name.split(' ').map((w) => w[0]).slice(0, 3).join('') : '?'}</div>
+      <img src={fotoJuara1} alt="Juara 1" className="mx-auto h-24 w-24 rounded-full border-4 border-[#FFCC00] object-cover object-center" />
       <p className="mt-2 text-lg font-black text-[#FFCC00]">{juaraBertahan?.name ?? 'Belum Ada'}</p><p className="text-xs font-bold text-white/70">{juaraBertahan ? (juaraBertahan.poin ?? juaraBertahan.score) + ' Poin' : 'Target 350 Poin'}</p>
       <p className="text-xs font-black text-white">JUARA BERTAHAN</p>
       <div className="mt-2 rounded-t-xl bg-[#FFCC00] py-6 text-3xl font-black text-black">1</div>
     </div>
     <div className="w-[30%]">
-      <div className="mx-auto grid h-20 w-20 place-items-center rounded-full border-4 border-amber-600 bg-amber-600 text-xl font-black text-white">{penantangMingguIni[1] ? penantangMingguIni[1].name.split(' ').map((w) => w[0]).slice(0, 3).join('') : '?'}</div>
+      <img src={fotoJuara3} alt="Juara 3" className="mx-auto h-20 w-20 rounded-full border-4 border-amber-600 object-cover object-center" />
       <p className="mt-2 font-black text-white">{penantangMingguIni[1]?.name ?? 'Belum Ada'}</p><p className="text-xs font-bold text-white/70">{penantangMingguIni[1] ? (penantangMingguIni[1].poin ?? penantangMingguIni[1].score) + ' Poin' : 'Target 350 Poin'}</p>
       <div className="mt-2 rounded-t-xl bg-amber-600 py-2 text-2xl font-black text-white">3</div>
     </div>
