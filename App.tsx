@@ -298,7 +298,7 @@ export default function App() {
   const [stageId, setStageId] = useState<StageId>(2);
   const [game, setGame] = useState<GameKind | null>(null);
   const [quiz, setQuiz] = useState<QuizState | null>(null);
-  const [playerName, setPlayerName] = useState<string | null>(null);
+  const [playerName, setPlayerName] = useState<string | null>(null);   const [masterAccess, setMasterAccess] = useState(false);
   const [playerOutlet, setPlayerOutlet] = useState<string | null>(null);
   const [profileId, setProfileId] = useState<string | null>(null);
   const [profileLoading, setProfileLoading] = useState(true);
@@ -431,7 +431,7 @@ export default function App() {
   const safeIndex = Math.min(index, Math.max(0, filtered.length - 1));
   const product = filtered[safeIndex] ?? allProducts[0];
   const pad = String(product.number).padStart(2, '0');
-  const chooseStage = (id: StageId) => { if (id !== 2) return; setStageId(id); setIndex(0); setThumb(0); setQuery(''); };
+  const chooseStage = (id: StageId) => { if (id === 1) return; if (id === 3 && !masterAccess && !scores.some((s) => s.name === playerName && (!s.name.includes('Ahmad Zahran') || s.date >= '2026-12-21') && s.game === 'Final Tes Marathon' && (s.poin ?? s.score) >= 350)) return; setStageId(id); setIndex(0); setThumb(0); setQuery(''); };
   const goTo = (next: number) => { setIndex(next); setThumb(0); };
   const filteredScores = useMemo(() => scores.filter((s) => s.date === scoreDate && (scoreFilter === 'Semua' || gameCopy[scoreFilter].title === s.game)).sort((a, b) => b.score - a.score || a.name.localeCompare(b.name)), [scores, scoreDate, scoreFilter]);
   const topToday = useMemo(() => filteredScores[0] ?? null, [filteredScores]);
@@ -474,7 +474,7 @@ export default function App() {
       ) : !isLoggedIn ? (
         <div className="flex min-h-[calc(100dvh-var(--safe-area-inset-top))] w-full items-center justify-center bg-[#111111] px-4 py-10">
           <main className="w-full max-w-[520px] rounded-[24px] bg-[#FFCC00] px-5 py-8 text-center text-black sm:px-8">
-            <h1 className="text-[clamp(1.75rem,6.2vw,3.2rem)] font-black leading-[0.95]">INGCO TEKNIKA<br />INDONESIA</h1>
+            <h1 className="text-[clamp(1.75rem,6.2vw,3.2rem)] font-black leading-[0.95]" onClick={() => { if (masterAccess) { setMasterAccess(false); return; } const pin = window.prompt('Masukkan PIN'); if (pin === '1312') setMasterAccess(true); }}>INGCO TEKNIKA<br />INDONESIA</h1>
             <p className="mt-4 text-[clamp(0.95rem,3.1vw,1.4rem)] font-black">KATALOG 80 HOT ITEM</p>
             {profileError && <p className="mt-4 rounded-xl bg-black/10 px-3 py-2 text-sm font-bold" role="status">{profileError}</p>}
             <label className="mt-6 block text-left text-sm font-black" htmlFor="nama-pemain">Nama</label>
@@ -489,7 +489,7 @@ export default function App() {
       ) : (
       <>
       <main className="mx-auto flex min-h-[calc(100dvh-var(--safe-area-inset-top))] w-full max-w-[720px] flex-col bg-[#111111]">
-        <header className="w-full bg-[#FFCC00] px-4 pb-6 pt-6 text-center text-black"><h1 className="mx-auto w-full max-w-[560px] text-[clamp(1.75rem,6.2vw,3.55rem)] font-black leading-[0.95]">INGCO TEKNIKA<br />INDONESIA</h1><p className="mx-auto mt-4 w-full max-w-[520px] text-[clamp(0.95rem,3.1vw,1.55rem)] font-black">KATALOG 80 HOT ITEM</p></header>
+        <header className="w-full bg-[#FFCC00] px-4 pb-6 pt-6 text-center text-black"><h1 className="mx-auto w-full max-w-[560px] text-[clamp(1.75rem,6.2vw,3.55rem)] font-black leading-[0.95]" onClick={() => { if (masterAccess) { setMasterAccess(false); return; } const pin = window.prompt('Masukkan PIN'); if (pin === '1312') setMasterAccess(true); }}>INGCO TEKNIKA<br />INDONESIA</h1><p className="mx-auto mt-4 w-full max-w-[520px] text-[clamp(0.95rem,3.1vw,1.55rem)] font-black">KATALOG 80 HOT ITEM</p></header>
         <div className="flex w-full flex-wrap items-center justify-between gap-2 bg-[#111111] px-3 pt-3 sm:px-5"><div className="min-w-0 flex-1"><p className="text-[clamp(0.95rem,3.2vw,1.2rem)] font-black text-[#FFCC00]">Halo, {playerName}</p><p className="mt-0.5 text-xs font-bold text-white/70">Outlet: {playerOutlet}</p></div><button type="button" onClick={changeName} className="h-9 shrink-0 rounded-full bg-white/15 px-4 text-xs font-black text-white">Ganti Nama / Outlet</button></div>
         <div className="flex flex-1 flex-col bg-[#111111] px-3 pb-12 pt-4 sm:px-5">
           <div className="grid w-full grid-cols-3 gap-2" role="group" aria-label="Pilih tahap katalog">
