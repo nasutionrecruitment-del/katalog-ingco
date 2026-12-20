@@ -81,9 +81,9 @@ const productPhotos: Record<string, string> = {
   CABLI20428: photoS2CABLI20428, CAGLI7601: photoS2CAGLI7601, CBNLI2068: photoS2CBNLI2068, CCVLI2025021: photoS2CCVLI2025021, CDLI12456: photoS2CDLI12456, CGTLI20301: photoS2CGTLI20301, CHTLI20018: photoS2CHTLI20018, CIDLI12206: photoS2CIDLI12206, CIRLI2028: photoS2CIRLI2028, CMGLI0801: photoS2CMGLI0801, CPWLI20382: photoS2CPWLI20382, CRCLI2005: photoS2CRCLI2005, CRLI20401: photoS2CRLI20401, CSGLI20042: photoS2CSGLI20042, CSLI1851: photoS2CSLI1851, CTVLI20018: photoS2CTVLI20018, CVLI20158: photoS2CVLI20158, DCM62001: photoS2DCM62001, FBCPK2212: photoS2FBCPK2212, FBLI12153: photoS2FBLI12153, FBLI20011: photoS2FBLI20011,
 };
 const stages = [
-  { id: 1 as StageId, label: 'TAHAP 1', subtitle: '25 Best Product', book: 'text-[#1FA84F]', totalLabel: '25 Best Product' },
-  { id: 2 as StageId, label: 'TAHAP 2', subtitle: '27 Produk', book: 'text-[#2B7FFF]', totalLabel: '27 Produk' },
-  { id: 3 as StageId, label: 'TAHAP 3', subtitle: '28 Produk', book: 'text-[#FF7A00]', totalLabel: '28 Produk' },
+  { id: 1 as StageId, label: 'Best 25 Product', subtitle: '25 Best Product', book: 'text-[#1FA84F]', totalLabel: '25 Best Product' },
+  { id: 2 as StageId, label: 'Tahap 1 27 Product', subtitle: '27 Produk', book: 'text-[#2B7FFF]', totalLabel: '27 Produk' },
+  { id: 3 as StageId, label: 'Tahap 2 28 Product', subtitle: '28 Produk', book: 'text-[#FF7A00]', totalLabel: '28 Produk' },
 ];
 const games: { kind: GameKind; lines: string[] }[] = [
   { kind: 'kode', lines: ['Tebak Kode'] },
@@ -445,7 +445,7 @@ export default function App() {
     const fmt = (d: Date) => localDateString(d);
     const start = fmt(monday);
     const end = fmt(sunday);
-    const list = scores.filter((s) => s.game === 'Final Tes Marathon' && s.date >= start && s.date <= end);
+    const list = scores.filter((s) => s.game === 'Final Tes Marathon' && s.date >= start && s.date <= end && !s.name.includes('Ahmad Zahran') && !s.name.includes('Ahmad Zahran'));
     const byName = new Map<string, ScoreEntry>();
     list.forEach((s) => { const key = s.name + '|' + s.outlet; const prev = byName.get(key); const poin = s.poin ?? s.score; const prevPoin = prev ? (prev.poin ?? prev.score) : -9999; if (!prev || poin > prevPoin) byName.set(key, s); });
     return Array.from(byName.values()).sort((a, b) => (b.poin ?? b.score) - (a.poin ?? a.score)).slice(0, 3);
@@ -460,7 +460,7 @@ export default function App() {
     const friday = new Date(saturday.getFullYear(), saturday.getMonth(), saturday.getDate() + 6);
     const start = localDateString(saturday);
     const end = localDateString(friday);
-    const list = scores.filter((s) => s.game === 'Final Tes Marathon' && s.date >= start && s.date <= end && (s.poin ?? s.score) >= 350 && s.name !== juaraBertahan?.name);
+    const list = scores.filter((s) => s.game === 'Final Tes Marathon' && s.date >= start && s.date <= end && !s.name.includes('Ahmad Zahran') && (s.poin ?? s.score) >= 350 && s.name !== juaraBertahan?.name);
     const byName = new Map<string, ScoreEntry>();
     list.forEach((s) => { const prev = byName.get(s.name); if (!prev || (s.poin ?? s.score) > (prev.poin ?? prev.score)) byName.set(s.name, s); });
     return Array.from(byName.values()).sort((a, b) => (b.poin ?? b.score) - (a.poin ?? a.score)).slice(0, 2);
@@ -489,7 +489,7 @@ export default function App() {
       ) : (
       <>
       <main className="mx-auto flex min-h-[calc(100dvh-var(--safe-area-inset-top))] w-full max-w-[720px] flex-col bg-[#111111]">
-        <header className="w-full bg-[#FFCC00] px-4 pb-6 pt-6 text-center text-black"><h1 className="mx-auto w-full max-w-[560px] text-[clamp(1.75rem,6.2vw,3.55rem)] font-black leading-[0.95]">INGCO TEKNIKA<br />INDONESIA</h1><p className="mx-auto mt-4 w-full max-w-[520px] text-[clamp(0.95rem,3.1vw,1.55rem)] font-black">KATALOG 80 HOT ITEM — DIBAGI 3 TAHAP BIAR GAMPANG DIINGAT</p></header>
+        <header className="w-full bg-[#FFCC00] px-4 pb-6 pt-6 text-center text-black"><h1 className="mx-auto w-full max-w-[560px] text-[clamp(1.75rem,6.2vw,3.55rem)] font-black leading-[0.95]">INGCO TEKNIKA<br />INDONESIA</h1><p className="mx-auto mt-4 w-full max-w-[520px] text-[clamp(0.95rem,3.1vw,1.55rem)] font-black">KATALOG 80 HOT ITEM</p></header>
         <div className="flex w-full flex-wrap items-center justify-between gap-2 bg-[#111111] px-3 pt-3 sm:px-5"><div className="min-w-0 flex-1"><p className="text-[clamp(0.95rem,3.2vw,1.2rem)] font-black text-[#FFCC00]">Halo, {playerName}</p><p className="mt-0.5 text-xs font-bold text-white/70">Outlet: {playerOutlet}</p></div><button type="button" onClick={changeName} className="h-9 shrink-0 rounded-full bg-white/15 px-4 text-xs font-black text-white">Ganti Nama / Outlet</button></div>
         <div className="flex flex-1 flex-col bg-[#111111] px-3 pb-12 pt-4 sm:px-5">
           <div className="grid w-full grid-cols-3 gap-2" role="group" aria-label="Pilih tahap katalog">
