@@ -327,7 +327,7 @@ export default function App() {
     { gerai: 'Gerai Pekanbaru', nama: ['Istiqomah', 'Nikita Annabella'] },
     { gerai: 'Gerai Katamso', nama: ['Syaiful Amri', 'Ahmad Zahran Riziq'] },
     { gerai: 'Gerai HM Yamin', nama: ['Rozan Arafif', 'M. Prayogi'] },
-    { gerai: 'Gerai City Hardware', nama: ['Dian Novita', 'Kirana Dewi', 'M. Wahyudi'] },
+    { gerai: 'Gerai City Hardware', nama: ['Dian Novita', 'Kirana Dewi', 'M. Wahyudi', 'Shalahuddin Al Ayubi'] },
   ];
   const [crewPick, setCrewPick] = useState('');
   const [readyTick, setReadyTick] = useState(false);
@@ -493,7 +493,7 @@ export default function App() {
         <div className="flex w-full flex-wrap items-center justify-between gap-2 bg-[#111111] px-3 pt-3 sm:px-5"><div className="min-w-0 flex-1"><p className="text-[clamp(0.95rem,3.2vw,1.2rem)] font-black text-[#FFCC00]">Halo, {playerName}</p><p className="mt-0.5 text-xs font-bold text-white/70">Outlet: {playerOutlet}</p></div><button type="button" onClick={changeName} className="h-9 shrink-0 rounded-full bg-white/15 px-4 text-xs font-black text-white">Ganti Nama / Outlet</button></div>
         <div className="flex flex-1 flex-col bg-[#111111] px-3 pb-12 pt-4 sm:px-5">
           <div className="grid w-full grid-cols-3 gap-2" role="group" aria-label="Pilih tahap katalog">
-            {stages.map((s) => { const active = s.id === stageId; const locked = s.id !== 2; return (<button key={s.id} type="button" onClick={locked ? undefined : () => chooseStage(s.id)} disabled={locked} className={`flex min-h-[68px] flex-col items-center justify-center rounded-[13px] bg-[#FFCC00] px-2 py-2.5 text-black ${locked ? 'cursor-not-allowed opacity-60' : ''} ${active ? 'shadow-[0_0_0_3px_#FFFFFF]' : ''}`}><span className="flex items-center gap-1">{locked ? <Lock className="h-3.5 w-3.5" /> : <BookOpen className={`h-3.5 w-3.5 fill-current ${s.book}`} />}</span><span className="mt-1 text-[clamp(0.78rem,2.8vw,1.05rem)] font-black">{s.label}</span><span className="mt-0.5 text-[clamp(0.6rem,2.1vw,0.78rem)] font-black">{locked ? 'TERKUNCI' : s.subtitle}</span></button>); })}
+            {stages.map((s) => { const active = s.id === stageId; const locked = s.id === 1; return (<button key={s.id} type="button" onClick={locked ? undefined : () => chooseStage(s.id)} disabled={locked} className={`flex min-h-[68px] flex-col items-center justify-center rounded-[13px] bg-[#FFCC00] px-2 py-2.5 text-black ${locked ? 'cursor-not-allowed opacity-60' : ''} ${active ? 'shadow-[0_0_0_3px_#FFFFFF]' : ''}`}><span className="flex items-center gap-1">{locked ? <Lock className="h-3.5 w-3.5" /> : <BookOpen className={`h-3.5 w-3.5 fill-current ${s.book}`} />}</span><span className="mt-1 text-[clamp(0.78rem,2.8vw,1.05rem)] font-black">{s.label}</span><span className="mt-0.5 text-[clamp(0.6rem,2.1vw,0.78rem)] font-black">{locked ? 'TERKUNCI' : s.subtitle}</span></button>); })}
           </div>
           <div className="mt-3 flex w-full items-center gap-2.5 rounded-full bg-[#FFCC00] px-3 py-3 text-black"><BookOpen className="h-5 w-5 shrink-0 fill-current text-[#1FA84F]" /><p className="min-w-0 flex-1 text-[clamp(0.76rem,2.65vw,1.02rem)] font-black">Kamu lagi di {stage.label} — {stage.subtitle}. Fokus sini dulu.</p></div>
           <section aria-label="Juara Bertahan" className="mt-3 w-full rounded- bg-[#111111] p-3 sm:mt-4 sm:p-4 border- border-[#FFCC00] text-center">
